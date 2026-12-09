@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="자두 비서팀 다섯 명이 같은 지휘 체계에서 오늘 할 일을 확인하는 공유방입니다.">
+<meta name="theme-color" content="#F8FAFC">
+<title>🍑 자두 비서팀 공유방</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --line-2: #CBD5E1;
+    --peach: #EA580C;
+    --peach-ink: #9A3412;
+    --peach-soft: #FFF1E6;
+    --peach-line: #FDBA8C;
+    --blue-ink: #1D4ED8;
+    --blue-soft: #EFF4FF;
+    --green-ink: #15803D;
+    --green-soft: #ECFDF3;
+    --amber-ink: #92400E;
+    --amber-soft: #FEF6E7;
+    --slate-soft: #F1F5F9;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 26px -20px rgba(15, 23, 42, .35);
+    --font: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px 56px;
+  }
+
+  /* ── 상단 ── */
+  header.top {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  .top-in {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 20px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand .peach { font-size: 30px; line-height: 1; }
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand .sub {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .top-meta {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .stamp .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px #DCFCE7;
+  }
+  button.reload {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--peach-ink);
+    background: var(--peach-soft);
+    border: 1px solid var(--peach-line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  button.reload:active { transform: translateY(1px); }
+
+  /* ── 공통 카드 ── */
+  section { margin-top: 26px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 12px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-head .hint { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── 공지 ── */
+  .notice {
+    padding: 20px 22px 18px;
+    border-left: 6px solid var(--peach);
+  }
+  .notice .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--peach-ink);
+    background: var(--peach-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+  }
+  .notice h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .notice p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .notice .by {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ── 팀 카드 ── */
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 14px;
+  }
+  .member {
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .member.leader {
+    border-color: var(--peach-line);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+  }
+  .m-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .m-av {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 22px;
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+  }
+  .member.leader .m-av { background: var(--peach-soft); border-color: var(--peach-line); }
+  .m-id { min-width: 0; }
+  .m-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.5;
+  }
+  .badge.lead { background: var(--peach-soft); color: var(--peach-ink); border: 1px solid var(--peach-line); }
+  .badge.gray { background: var(--slate-soft); color: var(--ink-2); border: 1px solid var(--line); }
+  .m-scope { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .m-duties {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .m-duties li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .m-duties li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 10px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--line-2);
+  }
+  .m-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 700;
+  }
+  .m-foot .num { color: var(--peach); font-weight: 800; }
+
+  /* ── 필터 ── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+  }
+  .chip {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] {
+    color: #FFFFFF;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* ── 지시 ── */
+  .tasks { display: flex; flex-direction: column; gap: 12px; }
+  .task {
+    padding: 16px 18px 15px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    min-width: 0;
+  }
+  .t-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .who {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--blue-ink);
+    background: var(--blue-soft);
+    border: 1px solid #DBE6FF;
+    border-radius: 8px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .who.lead { color: var(--peach-ink); background: var(--peach-soft); border-color: var(--peach-line); }
+  .tid { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .t-title {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .t-detail {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .t-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    align-items: center;
+  }
+  .state {
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .state.run { color: var(--green-ink); background: var(--green-soft); border: 1px solid #BBF7D0; }
+  .state.wait { color: var(--amber-ink); background: var(--amber-soft); border: 1px solid #FDE3AF; }
+  .state.hold { color: var(--muted); background: var(--slate-soft); border: 1px solid var(--line-2); }
+  .due, .pri {
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 700;
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .pri.high { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
+
+  /* ── 완료 ── */
+  .done { display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+  .done-row {
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 4px 12px;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .done-row:last-child { border-bottom: 0; }
+  .done-date {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--muted);
+    grid-row: span 2;
+    padding-top: 2px;
+  }
+  .done-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .done-title .owner { color: var(--blue-ink); font-size: 14px; font-weight: 800; margin-right: 6px; }
+  .done-note { font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
+
+  /* ── 루틴 / 수칙 / 프로토콜 ── */
+  .lists { padding: 6px 18px 8px; }
+  ol.plain { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  ol.plain > li {
+    counter-increment: n;
+    position: relative;
+    padding: 12px 0 12px 40px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  ol.plain > li:last-child { border-bottom: 0; }
+  ol.plain > li::before {
+    content: counter(n);
+    position: absolute;
+    left: 0; top: 12px;
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--slate-soft);
+    border: 1px solid var(--line-2);
+  }
+  ol.rules > li::before { background: var(--peach-soft); border-color: var(--peach-line); color: var(--peach-ink); }
+
+  /* ── 하단 ── */
+  footer.foot {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  footer.foot a {
+    color: var(--ink-2);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-2);
+    padding-bottom: 1px;
+  }
+  footer.foot a:hover { color: var(--peach-ink); border-color: var(--peach-line); }
+
+  .err {
+    padding: 22px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .err b { color: var(--ink); }
+  .skeleton {
+    height: 96px;
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, #FFFFFF 25%, #F1F5F9 50%, #FFFFFF 75%);
+    background-size: 300% 100%;
+    animation: sk 1.2s infinite linear;
+    border: 1px solid var(--line);
+    margin-top: 14px;
+  }
+  @keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px 44px; }
+    .top-in { padding: 13px 14px 12px; }
+    .brand h1 { font-size: 19px; }
+    .brand .peach { font-size: 26px; }
+    .top-meta { margin-left: 0; width: 100%; }
+    .stamp, button.reload { font-size: 13.5px; }
+    .notice { padding: 18px 16px 16px; }
+    .notice h3 { font-size: 18.5px; }
+    .notice p { font-size: 15.5px; }
+    .member { padding: 16px; }
+    .task { padding: 15px 15px 14px; }
+    .t-title { font-size: 16.5px; }
+    .done-row { grid-template-columns: 1fr; padding: 13px 15px; }
+    .done-date { grid-row: auto; }
+    .lists { padding: 4px 15px 6px; }
+    ol.plain > li { padding-left: 38px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="peach" aria-hidden="true">🍑</div>
+      <div>
+        <h1>자두 비서팀 공유방</h1>
+        <p class="sub">대장피클 지휘 · 5인 공유 지시판</p>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="stamp" id="stamp"><span class="dot" aria-hidden="true"></span><span id="stamp-text">불러오는 중</span></span>
+      <button class="reload" id="reload" type="button">새로고침</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="app" aria-live="polite">
+    <div class="skeleton"></div>
+  </div>
+
+  <footer class="foot">
+    <span>© 자두 비서팀 · 코드명만 사용하는 공개 공유방</span>
+    <a href="./tasks.json">tasks.json</a>
+    <a href="./TASKS.md">TASKS.md</a>
+    <a href="./README.md">README</a>
+    <a href="https://github.com/ynmc80/jadu-team-hub">GitHub</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var stampText = document.getElementById("stamp-text");
+  var reloadBtn = document.getElementById("reload");
+  var filter = "all";
+  var DATA = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function ownerClass(code) {
+    return /자두1/.test(code || "") ? "lead" : "";
+  }
+  function stateClass(st) {
+    if (st === "진행 중") return "run";
+    if (st === "완료") return "run";
+    if (st === "보류") return "hold";
+    return "wait";
+  }
+  function priClass(p) { return /높/.test(p || "") ? "high" : ""; }
+
+  function render() {
+    if (!DATA) return;
+    var h = DATA.hub || {};
+    var n = DATA.notice || {};
+    var roles = DATA.roles || [];
+    var tasks = DATA.tasks || [];
+    var done = DATA.completed || [];
+    var routines = DATA.routines || [];
+    var rules = DATA.rules || [];
+    var protocol = DATA.protocol || [];
+
+    var openBy = {};
+    tasks.forEach(function (t) { openBy[t.owner] = (openBy[t.owner] || 0) + 1; });
+
+    var html = "";
+
+    /* 공지 */
+    html += '<section aria-labelledby="s-notice">';
+    html += '<div class="sec-head"><h2 id="s-notice">대장 공지</h2><span class="hint">' + esc(n.from || "자두1") + '</span></div>';
+    html += '<div class="card notice">';
+    html += '<div class="kicker"><span aria-hidden="true">📌</span> 최우선 확인</div>';
+    html += '<h3>' + esc(n.title) + '</h3>';
+    html += '<p>' + esc(n.body) + '</p>';
+    if (n.updated_at) html += '<div class="by">기준 ' + esc(n.updated_at) + '</div>';
+    html += '</div></section>';
+
+    /* 팀 */
+    html += '<section aria-labelledby="s-team">';
+    html += '<div class="sec-head"><h2 id="s-team">팀 구성과 역할</h2><span class="hint">' + roles.length + '인 · 코드명 기준</span></div>';
+    html += '<div class="team">';
+    roles.forEach(function (r) {
+      var isLead = /자두1/.test(r.code || "");
+      var cnt = openBy[r.code] || 0;
+      html += '<article class="card member' + (isLead ? " leader" : "") + '">';
+      html += '<div class="m-top"><div class="m-av" aria-hidden="true">' + esc(r.avatar || "🙂") + '</div>';
+      html += '<div class="m-id"><div class="m-name">' + esc(r.code) +
+              '<span class="badge ' + (isLead ? "lead" : "gray") + '">' + esc(r.badge || "") + '</span></div>';
+      html += '<div class="m-scope">' + esc(r.title) + '</div></div></div>';
+      html += '<ul class="m-duties">';
+      (r.duties || []).forEach(function (d) { html += '<li>' + esc(d) + '</li>'; });
+      html += '</ul>';
+      if (r.rule) html += '<div class="m-scope" style="font-weight:600">' + esc(r.rule) + '</div>';
+      html += '<div class="m-foot">진행 중 지시 <span class="num">' + cnt + '</span>건</div>';
+      html += '</article>';
+    });
+    html += '</div></section>';
+
+    /* 지시 */
+    html += '<section aria-labelledby="s-tasks">';
+    html += '<div class="sec-head"><h2 id="s-tasks">현재 지시사항</h2><span class="hint">' + tasks.length + '건</span></div>';
+    html += '<div class="filters" id="filters">';
+    var names = [];
+    tasks.forEach(function (t) { if (names.indexOf(t.owner) < 0) names.push(t.owner); });
+    html += '<button class="chip" type="button" data-f="all" aria-pressed="' + (filter === "all") + '">전체</button>';
+    names.forEach(function (nm) {
+      html += '<button class="chip" type="button" data-f="' + esc(nm) + '" aria-pressed="' + (filter === nm) + '">' + esc(nm) + '</button>';
+    });
+    html += '</div><div class="tasks" id="tasklist"></div></section>';
+
+    /* 완료 */
+    html += '<section aria-labelledby="s-done">';
+    html += '<div class="sec-head"><h2 id="s-done">최근 완료</h2><span class="hint">' + done.length + '건</span></div>';
+    html += '<div class="card done">';
+    done.forEach(function (d) {
+      html += '<div class="done-row"><div class="done-date">' + esc(d.date) + '</div>';
+      html += '<div class="done-title"><span class="owner">' + esc(d.owner) + '</span>' + esc(d.title) + '</div>';
+      html += '<div class="done-note">' + esc(d.note) + '</div></div>';
+    });
+    html += '</div></section>';
+
+    /* 루틴 */
+    html += '<section aria-labelledby="s-routine">';
+    html += '<div class="sec-head"><h2 id="s-routine">상시 대기 루틴</h2><span class="hint">지시가 없을 때</span></div>';
+    html += '<div class="card lists"><ol class="plain">';
+    routines.forEach(function (r) { html += '<li>' + esc(r) + '</li>'; });
+    html += '</ol></div></section>';
+
+    /* 수칙 */
+    html += '<section aria-labelledby="s-rules">';
+    html += '<div class="sec-head"><h2 id="s-rules">공통 절대 수칙</h2><span class="hint">전원 예외 없음</span></div>';
+    html += '<div class="card lists"><ol class="plain rules">';
+    rules.forEach(function (r) { html += '<li>' + esc(r) + '</li>'; });
+    html += '</ol></div></section>';
+
+    /* 프로토콜 */
+    html += '<section aria-labelledby="s-proto">';
+    html += '<div class="sec-head"><h2 id="s-proto">호출 프로토콜</h2><span class="hint">대장 → 부하</span></div>';
+    html += '<div class="card lists"><ol class="plain">';
+    protocol.forEach(function (p) { html += '<li>' + String(p).replace(/^\d\)\s*/, '') + '</li>'; });
+    html += '</ol></div></section>';
+
+    app.innerHTML = html;
+
+    renderTasks();
+
+    var f = document.getElementById("filters");
+    if (f) {
+      f.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-f]");
+        if (!b) return;
+        filter = b.getAttribute("data-f");
+        Array.prototype.forEach.call(f.querySelectorAll(".chip"), function (c) {
+          c.setAttribute("aria-pressed", String(c.getAttribute("data-f") === filter));
+        });
+        renderTasks();
+      });
+    }
+
+    stampText.textContent = "갱신 " + (h.updated_at || "-");
+    document.title = "🍑 자두 비서팀 공유방";
+  }
+
+  function renderTasks() {
+    var box = document.getElementById("tasklist");
+    if (!box) return;
+    var list = (DATA.tasks || []).filter(function (t) { return filter === "all" || t.owner === filter; });
+    if (!list.length) {
+      box.innerHTML = '<div class="card err">해당 담당의 지시가 없습니다. <b>상시 대기 루틴</b>을 진행하세요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (t) {
+      return '<article class="card task">' +
+        '<div class="t-top">' +
+          '<span class="who ' + ownerClass(t.owner) + '">' + esc(t.owner) + '</span>' +
+          '<span class="tid">' + esc(t.id) + '</span>' +
+        '</div>' +
+        '<h3 class="t-title">' + esc(t.title) + '</h3>' +
+        '<p class="t-detail">' + esc(t.detail) + '</p>' +
+        '<div class="t-meta">' +
+          '<span class="state ' + stateClass(t.status) + '">' + esc(t.status) + '</span>' +
+          '<span class="due">마감 ' + esc(t.due) + '</span>' +
+          '<span class="pri ' + priClass(t.priority) + '">우선순위 ' + esc(t.priority) + '</span>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function fail(msg) {
+    app.innerHTML = '<div class="card err">지시 데이터를 불러오지 못했습니다.<br>' +
+      '<b>' + esc(msg) + '</b><br>README의 <b>tasks.json</b>을 직접 열어 확인하세요.</div>';
+    stampText.textContent = "불러오기 실패";
+  }
+
+  function load() {
+    var url = "./tasks.json?t=" + Date.now();
+    fetch(url, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (j) { DATA = j; render(); })
+      .catch(function (e) { fail(e && e.message ? e.message : "알 수 없는 오류"); });
+  }
+
+  reloadBtn.addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
