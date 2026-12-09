@@ -390,6 +390,20 @@
   .done-title .owner { color: var(--blue-ink); font-size: 14px; font-weight: 800; margin-right: 6px; }
   .done-note { font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
 
+  /* ── 산출물 링크 ── */
+  .links-list { display: flex; flex-direction: column; overflow: hidden; }
+  .link-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--ink); min-width: 0;
+  }
+  .link-row:last-child { border-bottom: 0; }
+  .link-row .lk { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .link-row .lk b { font-size: 16px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+  .link-row .ln { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .link-row .la { margin-left: auto; flex: 0 0 auto; color: var(--peach); font-weight: 800; font-size: 18px; }
+  .link-row:hover .lk b { color: var(--peach-ink); }
+
   /* ── 루틴 / 수칙 / 프로토콜 ── */
   .lists { padding: 6px 18px 8px; }
   ol.plain { margin: 0; padding: 0; list-style: none; counter-reset: n; }
@@ -563,6 +577,21 @@
     html += '<p>' + esc(n.body) + '</p>';
     if (n.updated_at) html += '<div class="by">기준 ' + esc(n.updated_at) + '</div>';
     html += '</div></section>';
+
+    /* 산출물 */
+    var links = DATA.links || [];
+    if (links.length) {
+      html += '<section aria-labelledby="s-links">';
+      html += '<div class="sec-head"><h2 id="s-links">산출물 · 링크</h2><span class="hint">' + links.length + '건</span></div>';
+      html += '<div class="card links-list">';
+      links.forEach(function (l) {
+        html += '<a class="link-row" href="' + esc(l.href) + '">' +
+          '<span class="lk"><b>' + esc(l.label) + '</b>' +
+          (l.note ? '<span class="ln">' + esc(l.note) + '</span>' : '') + '</span>' +
+          '<span class="la" aria-hidden="true">→</span></a>';
+      });
+      html += '</div></section>';
+    }
 
     /* 팀 */
     html += '<section aria-labelledby="s-team">';

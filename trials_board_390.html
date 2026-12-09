@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>체험단·서평단 현황 · 2026-12-09</title>
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1d1c1a; --sub:#66625c; --line:#e4e0d8;
+  --accent:#c2410c; --accent-soft:#fde9dc; --ok:#166534; --warn:#9a3412; --warn-bg:#fff5ec;
+  --bar:#c2410c; --bar-bg:#eee9e1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141311; --card:#1e1c19; --ink:#f2efe9; --sub:#a8a29a; --line:#332f2a;
+    --accent:#fb923c; --accent-soft:#3a2415; --ok:#86efac; --warn:#fdba74; --warn-bg:#2a1d12;
+    --bar:#fb923c; --bar-bg:#2c2823;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141311; --card:#1e1c19; --ink:#f2efe9; --sub:#a8a29a; --line:#332f2a;
+  --accent:#fb923c; --accent-soft:#3a2415; --ok:#86efac; --warn:#fdba74; --warn-bg:#2a1d12;
+  --bar:#fb923c; --bar-bg:#2c2823;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+  padding:12px 12px 28px;
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.wrap{width:100%;max-width:390px;margin:0 auto;}
+header{display:flex;align-items:flex-start;gap:8px;margin:2px 0 12px;}
+header .t{flex:1 1 auto;min-width:0;}
+h1{font-size:17px;line-height:1.35;margin:0 0 4px;letter-spacing:-.01em;}
+.sub{color:var(--sub);font-size:12px;margin:0;}
+button.theme{
+  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;min-width:44px;height:32px;padding:0 10px;font-size:12px;line-height:1;
+}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;}
+.kpi-label{display:block;color:var(--sub);font-size:12px;margin-bottom:2px;}
+.kpi-value{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.kpi-value small{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px;}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;}
+h2{font-size:14px;margin:0 0 10px;letter-spacing:-.01em;}
+h3.h3{font-size:13px;color:var(--sub);font-weight:600;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:6px 8px;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--line);}
+.row:last-child{border-bottom:0;}
+.row .k{font-size:13px;min-width:0;}
+.row .v{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
+.bar{grid-column:1 / -1;height:5px;background:var(--bar-bg);border-radius:3px;overflow:hidden;display:block;}
+.bar i{display:block;height:100%;background:var(--bar);border-radius:3px;}
+.alerts{list-style:none;margin:0;padding:0;}
+.alert{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+  padding:9px 10px;margin:0 0 8px;min-width:0;}
+.alert:last-child{margin-bottom:0;}
+.alert.small{border-left-color:var(--sub);}
+.alert-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0;}
+.alert-head b{font-size:13px;}
+.pill{font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;white-space:nowrap;}
+.alert-meta{font-size:13px;margin-top:3px;}
+.alert-sub{font-size:12px;color:var(--sub);margin-top:2px;}
+.alert-act{font-size:12px;margin-top:4px;font-weight:600;}
+.warn{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:0 0 8px;}
+.warn:last-child{margin-bottom:0;}
+.warn b{font-size:13px;color:var(--warn);}
+.warn p{margin:3px 0 0;font-size:12px;color:var(--sub);}
+.warn p.codes{color:var(--ink);font-size:12px;}
+table{width:100%;border-collapse:collapse;table-layout:fixed;}
+th,td{text-align:left;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{color:var(--sub);font-weight:600;}
+th:nth-child(1),td.c{width:41%;}
+th:nth-child(2),td:nth-child(2){width:27%;}
+th:nth-child(3),td.n{width:16%;text-align:right;font-variant-numeric:tabular-nums;}
+th:nth-child(4),td.n:last-child{width:16%;text-align:right;font-variant-numeric:tabular-nums;}
+tbody tr:last-child td{border-bottom:0;}
+.empty{margin:0;color:var(--sub);font-size:12px;}
+footer{color:var(--sub);font-size:11px;line-height:1.6;padding:4px 2px 0;}
+footer b{color:var(--ink);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="t">
+    <h1>체험단·서평단 접수 현황</h1>
+    <p class="sub">기준 2026-12-09 · 집계 2026-12-09 18:00 · 비식별 공개판</p>
+  </div>
+  <button class="theme" id="th" type="button" aria-label="라이트·다크 전환">◐</button>
+</header>
+
+<div class="kpis"><div class="kpi"><span class="kpi-label">전체 접수</span><span class="kpi-value">52<small>건</small></span></div><div class="kpi"><span class="kpi-label">진행 중</span><span class="kpi-value">22<small>건</small></span></div><div class="kpi"><span class="kpi-label">선정</span><span class="kpi-value">20<small>건</small></span></div><div class="kpi"><span class="kpi-label">미선정·취소</span><span class="kpi-value">3<small>건</small></span></div></div>
+
+<section>
+  <h2>오늘·내일 알림 (12-09~12-10)</h2>
+  <ul class="alerts"><li class="alert"><div class="alert-head"><b>도서 서평 #04</b><span class="pill">발표 대기</span></div><div class="alert-meta">발표 D-0(오늘)</div><div class="alert-sub">마감 2026-12-08 · 발표 2026-12-09</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #05</b><span class="pill">발표 대기</span></div><div class="alert-meta">발표 D-0(오늘)</div><div class="alert-sub">마감 2026-12-08 · 발표 2026-12-09</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #06</b><span class="pill">신청 완료</span></div><div class="alert-meta">마감 D-0(오늘) · 발표 D-1(내일)</div><div class="alert-sub">마감 2026-12-09 · 발표 2026-12-10</div><div class="alert-act">마감·발표가 함께 도래 — 접수 상태 확인</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #20</b><span class="pill">발표 대기</span></div><div class="alert-meta">발표 D-0(오늘)</div><div class="alert-sub">마감 공란 · 발표 2026-12-09</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #24</b><span class="pill">발표 대기</span></div><div class="alert-meta">발표 D-0(오늘)</div><div class="alert-sub">마감 공란 · 발표 2026-12-09</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #25</b><span class="pill">발표 대기</span></div><div class="alert-meta">발표 D-0(오늘)</div><div class="alert-sub">마감 공란 · 발표 2026-12-09</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>교재 체험 #01</b><span class="pill">신청 완료</span></div><div class="alert-meta">마감 D-1(내일)</div><div class="alert-sub">마감 2026-12-10 · 발표 공란</div><div class="alert-act">마감 전 제출·방문 마무리</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #22</b><span class="pill">신청 완료</span></div><div class="alert-meta">발표 D-1(내일)</div><div class="alert-sub">마감 공란 · 발표 2026-12-10</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>도서 서평 #27</b><span class="pill">신청 완료</span></div><div class="alert-meta">발표 D-1(내일)</div><div class="alert-sub">마감 공란 · 발표 2026-12-10</div><div class="alert-act">발표 결과 확인해 상태 반영</div></li><li class="alert"><div class="alert-head"><b>방문형 체험 #02</b><span class="pill">선정</span></div><div class="alert-meta">마감 D-1(내일) · 선정 건 진행 마감</div><div class="alert-sub">마감 2026-12-10 · 발표 2026-11-26</div><div class="alert-act">선정 건 방문·제출 마무리</div></li></ul>
+  <h3 class="h3">그다음 날(D-2) 예고 2건</h3><ul class="alerts"><li class="alert small"><div class="alert-head"><b>도서 서평 #26</b><span class="pill">신청 완료</span></div><div class="alert-meta">발표 D-2</div></li><li class="alert small"><div class="alert-head"><b>방문형 체험 #10</b><span class="pill">신청 완료</span></div><div class="alert-meta">발표 D-2</div></li></ul>
+</section>
+
+<section>
+  <h2>알림 사각지대</h2>
+  <div class="warn"><b>마감일 공란 11건</b><p>원본에 마감일이 없어 24시간 전 알림을 계산할 수 없는 진행 건입니다.</p><p class="codes">도서 서평 #20, 도서 서평 #21, 도서 서평 #22, 도서 서평 #24, 도서 서평 #25, 도서 서평 #26, 도서 서평 #27, 도서 서평 #28, 방문형 체험 #10, 방문형 체험 #11, 배송형 체험 #03</p></div><div class="warn"><b>결과 미반영 6건</b><p>발표일이 오늘이거나 지났는데 상태가 신청 완료로 남아 있습니다.</p><p class="codes">도서 서평 #04, 도서 서평 #05, 도서 서평 #20, 도서 서평 #24, 도서 서평 #25, 도서 서평 #28</p></div>
+</section>
+
+<section>
+  <h2>상태별</h2>
+  <div class="row"><span class="k">신청 완료</span><span class="v">16</span><span class="bar" aria-hidden="true"><i style="width:30.8%"></i></span></div><div class="row"><span class="k">발표 대기</span><span class="v">6</span><span class="bar" aria-hidden="true"><i style="width:11.5%"></i></span></div><div class="row"><span class="k">선정</span><span class="v">20</span><span class="bar" aria-hidden="true"><i style="width:38.5%"></i></span></div><div class="row"><span class="k">미선정</span><span class="v">2</span><span class="bar" aria-hidden="true"><i style="width:3.8%"></i></span></div><div class="row"><span class="k">선정 취소</span><span class="v">1</span><span class="bar" aria-hidden="true"><i style="width:2.0%"></i></span></div><div class="row"><span class="k">미응모 후보</span><span class="v">7</span><span class="bar" aria-hidden="true"><i style="width:13.5%"></i></span></div><div class="row"><span class="k">완료</span><span class="v">0</span><span class="bar" aria-hidden="true"><i style="width:2.0%"></i></span></div>
+</section>
+
+<section>
+  <h2>유형별</h2>
+  <div class="row"><span class="k">도서 서평</span><span class="v">29</span><span class="bar" aria-hidden="true"><i style="width:55.8%"></i></span></div><div class="row"><span class="k">방문형 체험</span><span class="v">12</span><span class="bar" aria-hidden="true"><i style="width:23.1%"></i></span></div><div class="row"><span class="k">배송형 체험</span><span class="v">3</span><span class="bar" aria-hidden="true"><i style="width:5.8%"></i></span></div><div class="row"><span class="k">교재 체험</span><span class="v">5</span><span class="bar" aria-hidden="true"><i style="width:9.6%"></i></span></div><div class="row"><span class="k">기타 체험</span><span class="v">3</span><span class="bar" aria-hidden="true"><i style="width:5.8%"></i></span></div>
+</section>
+
+<section>
+  <h2>전체 목록 52건</h2>
+  <table>
+    <thead><tr><th scope="col">코드</th><th scope="col">상태</th><th scope="col">D-day</th><th scope="col">마감</th></tr></thead>
+    <tbody><tr><td class="c">도서 서평 #06</td><td>신청 완료</td><td class="n">D0</td><td class="n">12-09</td></tr><tr><td class="c">교재 체험 #01</td><td>신청 완료</td><td class="n">D+1</td><td class="n">12-10</td></tr><tr><td class="c">도서 서평 #07</td><td>신청 완료</td><td class="n">D+3</td><td class="n">12-12</td></tr><tr><td class="c">배송형 체험 #01</td><td>신청 완료</td><td class="n">D+6</td><td class="n">12-15</td></tr><tr><td class="c">배송형 체험 #02</td><td>신청 완료</td><td class="n">D+7</td><td class="n">12-16</td></tr><tr><td class="c">방문형 체험 #06</td><td>신청 완료</td><td class="n">D+9</td><td class="n">12-18</td></tr><tr><td class="c">방문형 체험 #07</td><td>신청 완료</td><td class="n">D+9</td><td class="n">12-18</td></tr><tr><td class="c">방문형 체험 #08</td><td>신청 완료</td><td class="n">D+9</td><td class="n">12-18</td></tr><tr><td class="c">교재 체험 #02</td><td>신청 완료</td><td class="n">D+11</td><td class="n">12-20</td></tr><tr><td class="c">도서 서평 #21</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #22</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #26</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #27</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">방문형 체험 #10</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">방문형 체험 #11</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">배송형 체험 #03</td><td>신청 완료</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #04</td><td>발표 대기</td><td class="n">D-1</td><td class="n">12-08</td></tr><tr><td class="c">도서 서평 #05</td><td>발표 대기</td><td class="n">D-1</td><td class="n">12-08</td></tr><tr><td class="c">도서 서평 #20</td><td>발표 대기</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #24</td><td>발표 대기</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #25</td><td>발표 대기</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #28</td><td>발표 대기</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">기타 체험 #01</td><td>선정</td><td class="n">D-7</td><td class="n">12-02</td></tr><tr><td class="c">도서 서평 #01</td><td>선정</td><td class="n">D-5</td><td class="n">12-04</td></tr><tr><td class="c">기타 체험 #02</td><td>선정</td><td class="n">D-3</td><td class="n">12-06</td></tr><tr><td class="c">도서 서평 #02</td><td>선정</td><td class="n">D-2</td><td class="n">12-07</td></tr><tr><td class="c">도서 서평 #03</td><td>선정</td><td class="n">D-2</td><td class="n">12-07</td></tr><tr><td class="c">방문형 체험 #02</td><td>선정</td><td class="n">D+1</td><td class="n">12-10</td></tr><tr><td class="c">도서 서평 #08</td><td>선정</td><td class="n">D+4</td><td class="n">12-13</td></tr><tr><td class="c">도서 서평 #09</td><td>선정</td><td class="n">D+4</td><td class="n">12-13</td></tr><tr><td class="c">방문형 체험 #03</td><td>선정</td><td class="n">D+5</td><td class="n">12-14</td></tr><tr><td class="c">방문형 체험 #04</td><td>선정</td><td class="n">D+5</td><td class="n">12-14</td></tr><tr><td class="c">도서 서평 #13</td><td>선정</td><td class="n">D+6</td><td class="n">12-15</td></tr><tr><td class="c">도서 서평 #14</td><td>선정</td><td class="n">D+6</td><td class="n">12-15</td></tr><tr><td class="c">방문형 체험 #05</td><td>선정</td><td class="n">D+7</td><td class="n">12-16</td></tr><tr><td class="c">방문형 체험 #09</td><td>선정</td><td class="n">D+10</td><td class="n">12-19</td></tr><tr><td class="c">기타 체험 #03</td><td>선정</td><td class="n">D+12</td><td class="n">12-21</td></tr><tr><td class="c">교재 체험 #03</td><td>선정</td><td class="n">D+18</td><td class="n">12-27</td></tr><tr><td class="c">도서 서평 #19</td><td>선정</td><td class="n">D+21</td><td class="n">12-30</td></tr><tr><td class="c">교재 체험 #04</td><td>선정</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">교재 체험 #05</td><td>선정</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #23</td><td>선정</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">도서 서평 #29</td><td>미선정</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">방문형 체험 #12</td><td>미선정</td><td class="n">공란</td><td class="n">공란</td></tr><tr><td class="c">방문형 체험 #01</td><td>선정 취소</td><td class="n">D-2</td><td class="n">12-07</td></tr><tr><td class="c">도서 서평 #10</td><td>미응모 후보</td><td class="n">D+4</td><td class="n">12-13</td></tr><tr><td class="c">도서 서평 #11</td><td>미응모 후보</td><td class="n">D+4</td><td class="n">12-13</td></tr><tr><td class="c">도서 서평 #12</td><td>미응모 후보</td><td class="n">D+4</td><td class="n">12-13</td></tr><tr><td class="c">도서 서평 #15</td><td>미응모 후보</td><td class="n">D+7</td><td class="n">12-16</td></tr><tr><td class="c">도서 서평 #16</td><td>미응모 후보</td><td class="n">D+8</td><td class="n">12-17</td></tr><tr><td class="c">도서 서평 #17</td><td>미응모 후보</td><td class="n">D+11</td><td class="n">12-20</td></tr><tr><td class="c">도서 서평 #18</td><td>미응모 후보</td><td class="n">D+11</td><td class="n">12-20</td></tr></tbody>
+  </table>
+</section>
+
+<footer>
+  <b>개인정보 없음</b> · 실명·핸들·계정·연락처·지역명·상호는 싣지 않고 유형별 코드로만 표기합니다.<br>
+  입력 343건 중 52건 집계 · 병합 1개 소스(추가 0·중복 0) · 민감정보 검사 109개 낱말 위반 0건.
+</footer>
+</div>
+<script>
+(function(){
+  var k='jadu-trials-theme', r=document.documentElement, b=document.getElementById('th');
+  try{var s=localStorage.getItem(k); if(s) r.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme')==='dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    r.setAttribute('data-theme', next);
+    try{localStorage.setItem(k,next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -33,6 +33,9 @@
 | `tasks.json` | 단일 원본. 공지·역할·지시·완료 이력·수칙·프로토콜 |
 | `TASKS.md` | 같은 내용을 표로 옮긴 사람용 지시판 |
 | `index.html` | 모바일/PC용 대시보드. `tasks.json`을 읽어 화면에 렌더링 |
+| `trials_board_390.html` | 체험단·서평단 접수 현황 보드(비식별, 390px 단일 파일) |
+| `trials_summary_public.json` | 접수 현황 요약 JSON(비식별, `alerts_24h` 포함) |
+| `reports/` | 지시별 결과 보고서 (`T-1209-02.md`, `T-1209-08.md`) |
 
 지시를 바꿀 때는 `tasks.json`만 고치면 화면이 바로 따라옵니다. `TASKS.md`는 표 형태로 함께 갱신합니다.
 
