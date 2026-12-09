@@ -528,6 +528,38 @@
   }
   .pri.high { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
 
+  /* ── 결과 바로가기 (완료 항목 url) ── */
+  .t-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: var(--peach-ink);
+    background: var(--peach-soft);
+    border: 1px solid var(--peach-line);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .t-link:active { transform: translateY(1px); }
+  .t-link .ar { flex: 0 0 auto; }
+  .dlink {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--peach-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--peach-line);
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+
   /* ── 산출물 링크 ── */
   .links-list { display: flex; flex-direction: column; overflow: hidden; }
   .link-row {
@@ -760,6 +792,21 @@
   }
   function priClass(p) { return /높/.test(p || "") ? "high" : ""; }
 
+  /* 결과 바로가기: http(s) 주소만 허용 (그 외 스킴·공백·꺾쇠는 버림) */
+  function safeUrl(u) {
+    var s = String(u == null ? "" : u).trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) return "";
+    if (/[\s<>"'`]/.test(s)) return "";
+    return s;
+  }
+  function urlLink(u, cls, label) {
+    var href = safeUrl(u);
+    if (!href) return "";
+    return '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(label) + ' <span class="ar" aria-hidden="true">→</span></a>';
+  }
+
   function countBy(list, key) {
     var m = {};
     (list || []).forEach(function (x) {
@@ -854,8 +901,11 @@
       } else {
         html += '<ul class="dlist">';
         mine.slice(0, 3).forEach(function (d) {
+          var lk = safeUrl(d.url)
+            ? ' ' + urlLink(d.url, "dlink", "결과 바로가기")
+            : '';
           html += '<li><span class="ddate">' + esc(d.date) + '</span>' +
-                  '<span class="dtitle">' + esc(d.title) + '</span></li>';
+                  '<span class="dtitle">' + esc(d.title) + lk + '</span></li>';
         });
         html += '</ul>';
       }
@@ -936,6 +986,7 @@
             '</div>' +
             '<h3 class="t-title">' + esc(t.title) + '</h3>' +
             (t.note ? '<p class="t-detail">' + esc(t.note) + '</p>' : '') +
+            (safeUrl(t.url) ? '<div class="t-meta">' + urlLink(t.url, "t-link", "결과 바로가기") + '</div>' : '') +
           '</article>';
         } else {
           html += '<article class="card task">' +
@@ -1074,7 +1125,8 @@
           owner: x.owner || owner,
           kind: x.kind || "",
           title: x.title,
-          note: x.note || ""
+          note: x.note || "",
+          url: x.url || ""
         };
       });
   }

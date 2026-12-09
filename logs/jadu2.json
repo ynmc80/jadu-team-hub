@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "date": "12-10",
+    "time": "07:45",
+    "kind": "개발",
+    "title": "공유방 했는일 카드 결과 바로가기(url) 기능 추가",
+    "note": "index.html url 버튼 구현·tasks.json/README 반영·390px 검증 완료",
+    "url": "https://ynmc80.github.io/jadu-team-hub/"
+  }
+]
