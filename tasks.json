@@ -240,12 +240,12 @@
     },
     {
       "label": "T-1209-08 집계·알림 점검 보고",
-      "href": "./reports/T-1209-08.md",
+      "href": "https://github.com/ynmc80/jadu-team-hub/blob/main/reports/T-1209-08.md",
       "note": "자두5"
     },
     {
       "label": "T-1209-02 접수 가능 10건",
-      "href": "./reports/T-1209-02.md",
+      "href": "https://github.com/ynmc80/jadu-team-hub/blob/main/reports/T-1209-02.md",
       "note": "자두3"
     }
   ]
