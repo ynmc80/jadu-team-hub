@@ -1,6 +1,14 @@
 [
   {
     "date": "12-10",
+    "time": "08:11",
+    "kind": "배포",
+    "title": "학습 웹앱 공부방 6종 화면 단순화 배포",
+    "note": "eng·vocab·math·history·grammar·poetry 6개 공부방 단순화 버전 반영·푸시(커밋 1b51669), sw.js 캐시 버전 v19로 갱신.",
+    "url": "https://ynmc80.github.io/sihyun/"
+  },
+  {
+    "date": "12-10",
     "time": "07:31",
     "kind": "배포",
     "title": "학습 허브 메인 단순화 배포 완료",
