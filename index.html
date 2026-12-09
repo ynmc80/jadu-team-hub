@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="자두 비서팀 다섯 명이 같은 지휘 체계에서 오늘 할 일을 확인하는 공유방입니다.">
+<meta name="description" content="자두 비서팀 다섯 명이 같은 지휘 체계에서 할 일과 했는일을 함께 확인하는 공유방입니다.">
 <meta name="theme-color" content="#F8FAFC">
 <title>🍑 자두 비서팀 공유방</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
@@ -14,7 +14,7 @@
     --card: #FFFFFF;
     --ink: #0F172A;
     --ink-2: #334155;
-    --muted: #64748B;
+    --muted: #5B6B80;
     --line: #E2E8F0;
     --line-2: #CBD5E1;
     --peach: #EA580C;
@@ -23,10 +23,13 @@
     --peach-line: #FDBA8C;
     --blue-ink: #1D4ED8;
     --blue-soft: #EFF4FF;
+    --green: #16A34A;
     --green-ink: #15803D;
     --green-soft: #ECFDF3;
+    --green-line: #BBF7D0;
     --amber-ink: #92400E;
     --amber-soft: #FEF6E7;
+    --amber-line: #FDE3AF;
     --slate-soft: #F1F5F9;
     --radius: 16px;
     --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 26px -20px rgba(15, 23, 42, .35);
@@ -123,7 +126,7 @@
   button.reload:active { transform: translateY(1px); }
 
   /* ── 공통 카드 ── */
-  section { margin-top: 26px; }
+  section { margin-top: 26px; scroll-margin-top: 96px; }
   .sec-head {
     display: flex;
     align-items: baseline;
@@ -139,6 +142,13 @@
     color: var(--ink);
   }
   .sec-head .hint { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .sec-sub {
+    margin: -4px 0 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    font-weight: 600;
+  }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -146,11 +156,40 @@
     box-shadow: var(--shadow);
   }
 
+  /* ── 최우선 띠 ── */
+  .prio {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--peach-soft);
+    border: 1px solid var(--peach-line);
+    border-left: 6px solid var(--peach);
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 800;
+    color: var(--peach-ink);
+  }
+  .prio .prio-tag {
+    flex: 0 0 auto;
+    font-size: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--peach-line);
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+  .prio .prio-txt { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+
   /* ── 공지 ── */
   .notice {
     padding: 20px 22px 18px;
     border-left: 6px solid var(--peach);
   }
+  .notice + .notice { margin-top: 12px; }
+  .notice.rec { border-left-color: var(--green); }
   .notice .kicker {
     display: inline-flex;
     align-items: center;
@@ -163,6 +202,7 @@
     padding: 5px 12px;
     margin-bottom: 10px;
   }
+  .notice.rec .kicker { color: var(--green-ink); background: var(--green-soft); }
   .notice h3 {
     margin: 0 0 8px;
     font-size: 20px;
@@ -185,6 +225,323 @@
     font-weight: 600;
   }
 
+  /* ── 요약 숫자 ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat {
+    padding: 12px 10px 11px;
+    text-align: center;
+    min-width: 0;
+  }
+  .stat .n {
+    display: block;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .stat .n.g { color: var(--green-ink); }
+  .stat .l {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── 비서별 최근 한 일 ── */
+  .dboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
+  }
+  .dcard {
+    padding: 16px 16px 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .dcard.leader {
+    border-color: var(--peach-line);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+  }
+  .dhead { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .m-av {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 22px;
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+  }
+  .dcard.leader .m-av, .member.leader .m-av { background: var(--peach-soft); border-color: var(--peach-line); }
+  .m-id { min-width: 0; flex: 1 1 auto; }
+  .m-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.5;
+  }
+  .badge.lead { background: var(--peach-soft); color: var(--peach-ink); border: 1px solid var(--peach-line); }
+  .badge.gray { background: var(--slate-soft); color: var(--ink-2); border: 1px solid var(--line); }
+  .m-scope { font-size: 14px; color: var(--muted); font-weight: 700; overflow-wrap: anywhere; }
+  .dcount {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    border-radius: 999px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .dcount.zero { color: var(--muted); background: var(--slate-soft); border-color: var(--line-2); }
+  .dlist {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .dlist li {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .dlist li:first-child { border-top: 1px solid var(--line); }
+  .ddate {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-ink);
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+  .dtitle { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+  .dempty {
+    margin: 12px 0 6px;
+    padding: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--slate-soft);
+    border-radius: 10px;
+    text-align: center;
+  }
+  .more {
+    margin-top: auto;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+  }
+  .more:active { opacity: .7; }
+
+  /* ── 탭 ── */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 5px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .tabs button {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; }
+  .tabs button[aria-selected="true"].is-done { background: var(--green); }
+  .tabs .cnt {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 8px;
+  }
+  .tabs button[aria-selected="true"] .cnt {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, .22);
+    border-color: transparent;
+  }
+
+  /* ── 필터 ── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+  }
+  .chip {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    padding: 7px 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] {
+    color: #FFFFFF;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .chip .c { font-weight: 800; opacity: .75; margin-left: 3px; }
+
+  /* ── 목록 ── */
+  .grp {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0 8px;
+  }
+  .grp:first-child { margin-top: 0; }
+  .grp-name { font-size: 16.5px; font-weight: 800; color: var(--ink); }
+  .grp-sub { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .tasks { display: flex; flex-direction: column; gap: 10px; }
+  .task {
+    padding: 16px 18px 15px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    min-width: 0;
+  }
+  .task.done-item { border-left: 5px solid var(--green-line); padding-left: 15px; }
+  .t-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .who {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--blue-ink);
+    background: var(--blue-soft);
+    border: 1px solid #DBE6FF;
+    border-radius: 8px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .who.lead { color: var(--peach-ink); background: var(--peach-soft); border-color: var(--peach-line); }
+  .tid { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .kind {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-ink);
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    border-radius: 8px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .t-title {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .t-detail {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .t-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    align-items: center;
+  }
+  .state {
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .state.run { color: var(--green-ink); background: var(--green-soft); border: 1px solid var(--green-line); }
+  .state.wait { color: var(--amber-ink); background: var(--amber-soft); border: 1px solid var(--amber-line); }
+  .state.hold { color: var(--muted); background: var(--slate-soft); border: 1px solid var(--line-2); }
+  .due, .pri {
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 700;
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .pri.high { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
+
+  /* ── 산출물 링크 ── */
+  .links-list { display: flex; flex-direction: column; overflow: hidden; }
+  .link-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: var(--ink); min-width: 0;
+  }
+  .link-row:last-child { border-bottom: 0; }
+  .link-row .lk { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .link-row .lk b { font-size: 16px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+  .link-row .ln { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .link-row .la { margin-left: auto; flex: 0 0 auto; color: var(--peach); font-weight: 800; font-size: 18px; }
+  .link-row:hover .lk b { color: var(--peach-ink); }
+
   /* ── 팀 카드 ── */
   .team {
     display: grid;
@@ -203,34 +560,6 @@
     background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
   }
   .m-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .m-av {
-    flex: 0 0 auto;
-    width: 44px; height: 44px;
-    border-radius: 13px;
-    display: grid; place-items: center;
-    font-size: 22px;
-    background: var(--slate-soft);
-    border: 1px solid var(--line);
-  }
-  .member.leader .m-av { background: var(--peach-soft); border-color: var(--peach-line); }
-  .m-id { min-width: 0; }
-  .m-name {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.3;
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  }
-  .badge {
-    font-size: 14px;
-    font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 999px;
-    line-height: 1.5;
-  }
-  .badge.lead { background: var(--peach-soft); color: var(--peach-ink); border: 1px solid var(--peach-line); }
-  .badge.gray { background: var(--slate-soft); color: var(--ink-2); border: 1px solid var(--line); }
-  .m-scope { font-size: 14px; color: var(--muted); font-weight: 700; }
   .m-duties {
     margin: 0;
     padding: 0;
@@ -262,147 +591,26 @@
     font-size: 14px;
     color: var(--ink-2);
     font-weight: 700;
+    display: flex;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    align-items: center;
   }
   .m-foot .num { color: var(--peach); font-weight: 800; }
-
-  /* ── 필터 ── */
-  .filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 0 0 12px;
-  }
-  .chip {
+  .m-foot .num.g { color: var(--green-ink); }
+  .m-foot button {
+    margin-left: auto;
     font-family: inherit;
     font-size: 14px;
     font-weight: 800;
-    color: var(--ink-2);
-    background: var(--card);
-    border: 1px solid var(--line-2);
+    color: var(--green-ink);
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 4px 10px;
     cursor: pointer;
     white-space: nowrap;
   }
-  .chip[aria-pressed="true"] {
-    color: #FFFFFF;
-    background: var(--ink);
-    border-color: var(--ink);
-  }
-
-  /* ── 지시 ── */
-  .tasks { display: flex; flex-direction: column; gap: 12px; }
-  .task {
-    padding: 16px 18px 15px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
-    min-width: 0;
-  }
-  .t-top {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .who {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--blue-ink);
-    background: var(--blue-soft);
-    border: 1px solid #DBE6FF;
-    border-radius: 8px;
-    padding: 2px 9px;
-    white-space: nowrap;
-  }
-  .who.lead { color: var(--peach-ink); background: var(--peach-soft); border-color: var(--peach-line); }
-  .tid { font-size: 14px; color: var(--muted); font-weight: 700; }
-  .t-title {
-    margin: 2px 0 0;
-    font-size: 17px;
-    line-height: 1.45;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-    overflow-wrap: anywhere;
-  }
-  .t-detail {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-2);
-    overflow-wrap: anywhere;
-  }
-  .t-meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-    align-items: center;
-  }
-  .state {
-    font-size: 14px;
-    font-weight: 800;
-    border-radius: 999px;
-    padding: 3px 10px;
-    white-space: nowrap;
-  }
-  .state.run { color: var(--green-ink); background: var(--green-soft); border: 1px solid #BBF7D0; }
-  .state.wait { color: var(--amber-ink); background: var(--amber-soft); border: 1px solid #FDE3AF; }
-  .state.hold { color: var(--muted); background: var(--slate-soft); border: 1px solid var(--line-2); }
-  .due, .pri {
-    font-size: 14px;
-    color: var(--ink-2);
-    font-weight: 700;
-    background: var(--slate-soft);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 2px 9px;
-    white-space: nowrap;
-  }
-  .pri.high { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
-
-  /* ── 완료 ── */
-  .done { display: flex; flex-direction: column; gap: 0; overflow: hidden; }
-  .done-row {
-    padding: 14px 18px;
-    display: grid;
-    grid-template-columns: 54px 1fr;
-    gap: 4px 12px;
-    border-bottom: 1px solid var(--line);
-    min-width: 0;
-  }
-  .done-row:last-child { border-bottom: 0; }
-  .done-date {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--muted);
-    grid-row: span 2;
-    padding-top: 2px;
-  }
-  .done-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-  .done-title .owner { color: var(--blue-ink); font-size: 14px; font-weight: 800; margin-right: 6px; }
-  .done-note { font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
-
-  /* ── 산출물 링크 ── */
-  .links-list { display: flex; flex-direction: column; overflow: hidden; }
-  .link-row {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 18px; border-bottom: 1px solid var(--line);
-    text-decoration: none; color: var(--ink); min-width: 0;
-  }
-  .link-row:last-child { border-bottom: 0; }
-  .link-row .lk { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .link-row .lk b { font-size: 16px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
-  .link-row .ln { font-size: 14px; color: var(--muted); font-weight: 600; }
-  .link-row .la { margin-left: auto; flex: 0 0 auto; color: var(--peach); font-weight: 800; font-size: 18px; }
-  .link-row:hover .lk b { color: var(--peach-ink); }
 
   /* ── 루틴 / 수칙 / 프로토콜 ── */
   .lists { padding: 6px 18px 8px; }
@@ -484,11 +692,12 @@
     .notice { padding: 18px 16px 16px; }
     .notice h3 { font-size: 18.5px; }
     .notice p { font-size: 15.5px; }
+    .stat .n { font-size: 22px; }
+    .dcard { padding: 15px 14px 4px; }
     .member { padding: 16px; }
     .task { padding: 15px 15px 14px; }
+    .task.done-item { padding-left: 13px; }
     .t-title { font-size: 16.5px; }
-    .done-row { grid-template-columns: 1fr; padding: 13px 15px; }
-    .done-date { grid-row: auto; }
     .lists { padding: 4px 15px 6px; }
     ol.plain > li { padding-left: 38px; font-size: 15px; }
   }
@@ -502,7 +711,7 @@
       <div class="peach" aria-hidden="true">🍑</div>
       <div>
         <h1>자두 비서팀 공유방</h1>
-        <p class="sub">대장피클 지휘 · 5인 공유 지시판</p>
+        <p class="sub">대장피클 지휘 · 5인 할 일·했는일 공유방</p>
       </div>
     </div>
     <div class="top-meta">
@@ -533,42 +742,66 @@
   var app = document.getElementById("app");
   var stampText = document.getElementById("stamp-text");
   var reloadBtn = document.getElementById("reload");
-  var filter = "all";
   var DATA = null;
+  var VIEW = "todo";   /* todo | done */
+  var WHO = "all";     /* all | 자두1 ... */
 
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function ownerClass(code) {
-    return /자두1/.test(code || "") ? "lead" : "";
-  }
+  function isLead(code) { return /자두1/.test(code || ""); }
+  function ownerClass(code) { return isLead(code) ? "lead" : ""; }
   function stateClass(st) {
-    if (st === "진행 중") return "run";
-    if (st === "완료") return "run";
+    if (st === "진행 중" || st === "완료") return "run";
     if (st === "보류") return "hold";
     return "wait";
   }
   function priClass(p) { return /높/.test(p || "") ? "high" : ""; }
 
-  function render() {
-    if (!DATA) return;
-    var h = DATA.hub || {};
-    var n = DATA.notice || {};
-    var roles = DATA.roles || [];
+  function countBy(list, key) {
+    var m = {};
+    (list || []).forEach(function (x) {
+      var k = x[key] || "";
+      m[k] = (m[k] || 0) + 1;
+    });
+    return m;
+  }
+  function latestDate(list) {
+    var best = "";
+    (list || []).forEach(function (x) {
+      var d = x.date || "";
+      if (d && d > best) best = d;
+    });
+    return best;
+  }
+
+  /* ── 공지 · 요약 ── */
+  function renderTop() {
     var tasks = DATA.tasks || [];
     var done = DATA.completed || [];
-    var routines = DATA.routines || [];
-    var rules = DATA.rules || [];
-    var protocol = DATA.protocol || [];
-
-    var openBy = {};
-    tasks.forEach(function (t) { openBy[t.owner] = (openBy[t.owner] || 0) + 1; });
+    var runCount = tasks.filter(function (t) { return t.status === "진행 중"; }).length;
+    var waitCount = tasks.filter(function (t) { return t.status === "대기"; }).length;
 
     var html = "";
+    if (DATA.hub && DATA.hub.top_priority) {
+      html += '<div class="prio"><span class="prio-tag">최우선</span>' +
+              '<span class="prio-txt">' + esc(String(DATA.hub.top_priority).replace(/^[^:]*:\s*/, "")) + '</span></div>';
+    }
+    html += '<div class="stats">';
+    html += '<div class="card stat"><span class="n">' + runCount + '</span><span class="l">진행 중</span></div>';
+    html += '<div class="card stat"><span class="n">' + waitCount + '</span><span class="l">대기</span></div>';
+    html += '<div class="card stat"><span class="n g">' + done.length + '</span><span class="l">했는일 누적</span></div>';
+    html += '</div>';
+    return html;
+  }
 
-    /* 공지 */
+  /* ── 공지 ── */
+  function renderNotices() {
+    var n = DATA.notice || {};
+    var rn = DATA.records_notice || {};
+    var html = "";
     html += '<section aria-labelledby="s-notice">';
     html += '<div class="sec-head"><h2 id="s-notice">대장 공지</h2><span class="hint">' + esc(n.from || "자두1") + '</span></div>';
     html += '<div class="card notice">';
@@ -576,133 +809,361 @@
     html += '<h3>' + esc(n.title) + '</h3>';
     html += '<p>' + esc(n.body) + '</p>';
     if (n.updated_at) html += '<div class="by">기준 ' + esc(n.updated_at) + '</div>';
-    html += '</div></section>';
+    html += '</div>';
 
-    /* 산출물 */
-    var links = DATA.links || [];
-    if (links.length) {
-      html += '<section aria-labelledby="s-links">';
-      html += '<div class="sec-head"><h2 id="s-links">산출물 · 링크</h2><span class="hint">' + links.length + '건</span></div>';
-      html += '<div class="card links-list">';
-      links.forEach(function (l) {
-        html += '<a class="link-row" href="' + esc(l.href) + '">' +
-          '<span class="lk"><b>' + esc(l.label) + '</b>' +
-          (l.note ? '<span class="ln">' + esc(l.note) + '</span>' : '') + '</span>' +
-          '<span class="la" aria-hidden="true">→</span></a>';
-      });
-      html += '</div></section>';
+    if (rn.title) {
+      html += '<div class="card notice rec">';
+      html += '<div class="kicker"><span aria-hidden="true">✅</span> 기록 수칙</div>';
+      html += '<h3>' + esc(rn.title) + '</h3>';
+      html += '<p>' + esc(rn.body) + '</p>';
+      if (rn.updated_at) html += '<div class="by">기준 ' + esc(rn.updated_at) + '</div>';
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  /* ── 비서별 최근 한 일 ── */
+  function renderBoard() {
+    var roles = DATA.roles || [];
+    var done = DATA.completed || [];
+    var counts = countBy(done, "owner");
+
+    var html = "";
+    html += '<section aria-labelledby="s-board">';
+    html += '<div class="sec-head"><h2 id="s-board">비서별 최근 한 일</h2><span class="hint">' + done.length + '건 · 최근순' +
+            (DATA._logAdded ? ' · 개별 로그 ' + DATA._logAdded + '건 합침' : '') + '</span></div>';
+    html += '<p class="sec-sub">대장이 멈춰 있어도 이 칸만 보면 자두2·3·4·5가 각각 무엇을 끝냈는지 바로 확인됩니다.</p>';
+    html += '<div class="dboard">';
+
+    roles.forEach(function (r) {
+      var mine = done.filter(function (d) { return d.owner === r.code; });
+      var cnt = counts[r.code] || 0;
+      var last = latestDate(mine);
+      html += '<article class="card dcard' + (isLead(r.code) ? " leader" : "") + '">';
+      html += '<div class="dhead">';
+      html += '<div class="m-av" aria-hidden="true">' + esc(r.avatar || "🙂") + '</div>';
+      html += '<div class="m-id"><div class="m-name">' + esc(r.code) +
+              '<span class="badge ' + (isLead(r.code) ? "lead" : "gray") + '">' + esc(r.badge || "") + '</span></div>';
+      html += '<div class="m-scope">' + esc(r.title) + (last ? " · 최근 " + esc(last) : "") + '</div></div>';
+      html += '<span class="dcount' + (cnt ? "" : " zero") + '">' + cnt + '건</span>';
+      html += '</div>';
+
+      if (!mine.length) {
+        html += '<div class="dempty">아직 기록이 없습니다.</div>';
+      } else {
+        html += '<ul class="dlist">';
+        mine.slice(0, 3).forEach(function (d) {
+          html += '<li><span class="ddate">' + esc(d.date) + '</span>' +
+                  '<span class="dtitle">' + esc(d.title) + '</span></li>';
+        });
+        html += '</ul>';
+      }
+      html += '<button class="more" type="button" data-act="jump" data-view="done" data-who="' + esc(r.code) + '">' +
+              esc(r.code) + ' 했는일 ' + cnt + '건 전체 보기 →</button>';
+      html += '</article>';
+    });
+
+    html += '</div></section>';
+    return html;
+  }
+
+  /* ── 지시와 기록 ── */
+  function renderRecords() {
+    var tasks = DATA.tasks || [];
+    var done = DATA.completed || [];
+    var html = "";
+
+    html += '<section aria-labelledby="s-records-title" id="s-records">';
+    html += '<div class="sec-head"><h2 id="s-records-title">지시와 기록</h2><span class="hint">탭과 이름으로 골라 보기</span></div>';
+    html += '<div class="tabs" role="tablist" aria-label="할 일과 했는일">';
+    html += '<button type="button" role="tab" data-act="view" data-view="todo" aria-selected="' + (VIEW === "todo") + '">' +
+            '<span aria-hidden="true">📋</span> 할 일 <span class="cnt">' + tasks.length + '</span></button>';
+    html += '<button type="button" role="tab" data-act="view" data-view="done" class="is-done" aria-selected="' + (VIEW === "done") + '">' +
+            '<span aria-hidden="true">✅</span> 했는일 <span class="cnt">' + done.length + '</span></button>';
+    html += '</div>';
+
+    var src = VIEW === "done" ? done : tasks;
+    var counts = countBy(src, "owner");
+    html += '<div class="filters" id="filters">';
+    html += '<button class="chip" type="button" data-act="who" data-who="all" aria-pressed="' + (WHO === "all") + '">전체 <span class="c">' + src.length + '</span></button>';
+    (DATA.roles || []).forEach(function (r) {
+      var c = counts[r.code] || 0;
+      if (!c) return;
+      html += '<button class="chip" type="button" data-act="who" data-who="' + esc(r.code) + '" aria-pressed="' + (WHO === r.code) + '">' +
+              esc(r.code) + ' <span class="c">' + c + '</span></button>';
+    });
+    html += '</div>';
+    html += '<div id="list" role="tabpanel" aria-label="선택한 목록"></div>';
+    html += '</section>';
+    return html;
+  }
+
+  function renderList() {
+    var box = document.getElementById("list");
+    if (!box) return;
+    var done = VIEW === "done";
+    var src = done ? (DATA.completed || []) : (DATA.tasks || []);
+    var sel = src.filter(function (t) { return WHO === "all" || t.owner === WHO; });
+
+    if (!sel.length) {
+      box.innerHTML = '<div class="card err">' +
+        (done ? "이 담당의 했는일 기록이 아직 없습니다. <b>끝낸 일은 그날 안에 남겨 주세요.</b>"
+              : "이 담당의 할 일이 없습니다. <b>상시 대기 루틴</b>을 진행하세요.") + '</div>';
+      return;
     }
 
-    /* 팀 */
+    var roles = DATA.roles || [];
+    var order = roles.map(function (r) { return r.code; });
+    sel.forEach(function (t) { if (order.indexOf(t.owner) < 0) order.push(t.owner); });
+    var codes = order.filter(function (c) { return sel.some(function (t) { return t.owner === c; }); });
+
+    var html = "";
+    codes.forEach(function (code) {
+      var mine = sel.filter(function (t) { return t.owner === code; });
+      var role = roles.filter(function (r) { return r.code === code; })[0] || {};
+      html += '<div class="grp"><span class="grp-name">' + esc(code) + '</span>' +
+              '<span class="grp-sub">' + esc(role.title || "") + ' · ' + mine.length + '건</span></div>';
+      html += '<div class="tasks">';
+      mine.forEach(function (t) {
+        if (done) {
+          html += '<article class="card task done-item">' +
+            '<div class="t-top">' +
+              '<span class="who ' + ownerClass(t.owner) + '">' + esc(t.owner) + '</span>' +
+              '<span class="tid">' + esc(t.date) + (t.time ? " " + esc(t.time) : "") + '</span>' +
+              (t.kind ? '<span class="kind">' + esc(t.kind) + '</span>' : '') +
+              '<span class="state run">완료</span>' +
+            '</div>' +
+            '<h3 class="t-title">' + esc(t.title) + '</h3>' +
+            (t.note ? '<p class="t-detail">' + esc(t.note) + '</p>' : '') +
+          '</article>';
+        } else {
+          html += '<article class="card task">' +
+            '<div class="t-top">' +
+              '<span class="who ' + ownerClass(t.owner) + '">' + esc(t.owner) + '</span>' +
+              '<span class="tid">' + esc(t.id) + '</span>' +
+            '</div>' +
+            '<h3 class="t-title">' + esc(t.title) + '</h3>' +
+            '<p class="t-detail">' + esc(t.detail) + '</p>' +
+            '<div class="t-meta">' +
+              '<span class="state ' + stateClass(t.status) + '">' + esc(t.status) + '</span>' +
+              '<span class="due">마감 ' + esc(t.due) + '</span>' +
+              '<span class="pri ' + priClass(t.priority) + '">우선순위 ' + esc(t.priority) + '</span>' +
+            '</div>' +
+          '</article>';
+        }
+      });
+      html += '</div>';
+    });
+
+    box.innerHTML = html;
+  }
+
+  /* ── 산출물 링크 ── */
+  function renderLinks() {
+    var links = DATA.links || [];
+    if (!links.length) return "";
+    var html = "";
+    html += '<section aria-labelledby="s-links">';
+    html += '<div class="sec-head"><h2 id="s-links">산출물 · 링크</h2><span class="hint">' + links.length + '건</span></div>';
+    html += '<div class="card links-list">';
+    links.forEach(function (l) {
+      html += '<a class="link-row" href="' + esc(l.href) + '">' +
+        '<span class="lk"><b>' + esc(l.label) + '</b>' +
+        (l.note ? '<span class="ln">' + esc(l.note) + '</span>' : '') + '</span>' +
+        '<span class="la" aria-hidden="true">→</span></a>';
+    });
+    html += '</div></section>';
+    return html;
+  }
+
+  /* ── 팀 ── */
+  function renderTeam() {
+    var roles = DATA.roles || [];
+    var open = countBy(DATA.tasks || [], "owner");
+    var fin = countBy(DATA.completed || [], "owner");
+
+    var html = "";
     html += '<section aria-labelledby="s-team">';
     html += '<div class="sec-head"><h2 id="s-team">팀 구성과 역할</h2><span class="hint">' + roles.length + '인 · 코드명 기준</span></div>';
     html += '<div class="team">';
     roles.forEach(function (r) {
-      var isLead = /자두1/.test(r.code || "");
-      var cnt = openBy[r.code] || 0;
-      html += '<article class="card member' + (isLead ? " leader" : "") + '">';
+      html += '<article class="card member' + (isLead(r.code) ? " leader" : "") + '">';
       html += '<div class="m-top"><div class="m-av" aria-hidden="true">' + esc(r.avatar || "🙂") + '</div>';
       html += '<div class="m-id"><div class="m-name">' + esc(r.code) +
-              '<span class="badge ' + (isLead ? "lead" : "gray") + '">' + esc(r.badge || "") + '</span></div>';
+              '<span class="badge ' + (isLead(r.code) ? "lead" : "gray") + '">' + esc(r.badge || "") + '</span></div>';
       html += '<div class="m-scope">' + esc(r.title) + '</div></div></div>';
       html += '<ul class="m-duties">';
       (r.duties || []).forEach(function (d) { html += '<li>' + esc(d) + '</li>'; });
       html += '</ul>';
       if (r.rule) html += '<div class="m-scope" style="font-weight:600">' + esc(r.rule) + '</div>';
-      html += '<div class="m-foot">배정된 지시 <span class="num">' + cnt + '</span>건</div>';
+      html += '<div class="m-foot">할 일 <span class="num">' + (open[r.code] || 0) + '</span>건 · 했는일 <span class="num g">' + (fin[r.code] || 0) + '</span>건';
+      html += '<button type="button" data-act="jump" data-view="done" data-who="' + esc(r.code) + '">했는일 보기</button>';
+      html += '</div>';
       html += '</article>';
     });
     html += '</div></section>';
+    return html;
+  }
 
-    /* 지시 */
-    html += '<section aria-labelledby="s-tasks">';
-    html += '<div class="sec-head"><h2 id="s-tasks">현재 지시사항</h2><span class="hint">' + tasks.length + '건</span></div>';
-    html += '<div class="filters" id="filters">';
-    var names = [];
-    tasks.forEach(function (t) { if (names.indexOf(t.owner) < 0) names.push(t.owner); });
-    html += '<button class="chip" type="button" data-f="all" aria-pressed="' + (filter === "all") + '">전체</button>';
-    names.forEach(function (nm) {
-      html += '<button class="chip" type="button" data-f="' + esc(nm) + '" aria-pressed="' + (filter === nm) + '">' + esc(nm) + '</button>';
-    });
-    html += '</div><div class="tasks" id="tasklist"></div></section>';
+  function renderLists() {
+    var routines = DATA.routines || [];
+    var rules = DATA.rules || [];
+    var protocol = DATA.protocol || [];
+    var html = "";
 
-    /* 완료 */
-    html += '<section aria-labelledby="s-done">';
-    html += '<div class="sec-head"><h2 id="s-done">최근 완료</h2><span class="hint">' + done.length + '건</span></div>';
-    html += '<div class="card done">';
-    done.forEach(function (d) {
-      html += '<div class="done-row"><div class="done-date">' + esc(d.date) + '</div>';
-      html += '<div class="done-title"><span class="owner">' + esc(d.owner) + '</span>' + esc(d.title) + '</div>';
-      html += '<div class="done-note">' + esc(d.note) + '</div></div>';
-    });
-    html += '</div></section>';
-
-    /* 루틴 */
     html += '<section aria-labelledby="s-routine">';
     html += '<div class="sec-head"><h2 id="s-routine">상시 대기 루틴</h2><span class="hint">지시가 없을 때</span></div>';
     html += '<div class="card lists"><ol class="plain">';
     routines.forEach(function (r) { html += '<li>' + esc(r) + '</li>'; });
     html += '</ol></div></section>';
 
-    /* 수칙 */
     html += '<section aria-labelledby="s-rules">';
     html += '<div class="sec-head"><h2 id="s-rules">공통 절대 수칙</h2><span class="hint">전원 예외 없음</span></div>';
     html += '<div class="card lists"><ol class="plain rules">';
     rules.forEach(function (r) { html += '<li>' + esc(r) + '</li>'; });
     html += '</ol></div></section>';
 
-    /* 프로토콜 */
     html += '<section aria-labelledby="s-proto">';
     html += '<div class="sec-head"><h2 id="s-proto">호출 프로토콜</h2><span class="hint">대장 → 부하</span></div>';
     html += '<div class="card lists"><ol class="plain">';
-    protocol.forEach(function (p) { html += '<li>' + String(p).replace(/^\d\)\s*/, '') + '</li>'; });
+    protocol.forEach(function (p) { html += '<li>' + String(p).replace(/^\d\)\s*/, "") + '</li>'; });
     html += '</ol></div></section>';
 
-    app.innerHTML = html;
+    return html;
+  }
 
-    renderTasks();
+  /* ── 비서별 개별 로그 (logs/jaduN.json) ── */
+  var LOG_FILES = [
+    { file: "jadu2", owner: "자두2" },
+    { file: "jadu3", owner: "자두3" },
+    { file: "jadu4", owner: "자두4" },
+    { file: "jadu5", owner: "자두5" }
+  ];
 
-    var f = document.getElementById("filters");
-    if (f) {
-      f.addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-f]");
-        if (!b) return;
-        filter = b.getAttribute("data-f");
-        Array.prototype.forEach.call(f.querySelectorAll(".chip"), function (c) {
-          c.setAttribute("aria-pressed", String(c.getAttribute("data-f") === filter));
-        });
-        renderTasks();
+  function normDate(d) {
+    var s = String(d == null ? "" : d).trim();
+    var m = s.match(/(\d{2})-(\d{2})$/);
+    return m ? m[1] + "-" + m[2] : s;
+  }
+  function normTime(t) {
+    var s = String(t == null ? "" : t).trim();
+    var m = s.match(/(\d{1,2}):(\d{2})/);
+    return m ? (m[1].length === 1 ? "0" + m[1] : m[1]) + ":" + m[2] : s;
+  }
+  function doneKey(e) {
+    var title = String(e.title || "")
+      .replace(/T-\d{4}-\d{2}/gi, "")
+      .replace(/[^0-9A-Za-z가-힣]/g, "")
+      .toLowerCase();
+    return [normDate(e.date), String(e.owner || "").replace(/\s+/g, ""), title].join("|");
+  }
+  function sortKey(e) {
+    var d = normDate(e.date).replace(/[^0-9]/g, "");
+    var t = normTime(e.time).replace(/[^0-9]/g, "");
+    return (parseInt(d, 10) || 0) * 10000 + (parseInt(t, 10) || 0);
+  }
+
+  function normalizeLog(raw, owner) {
+    var arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.entries) ? raw.entries : []);
+    return arr.filter(function (x) { return x && typeof x === "object" && x.title; })
+      .map(function (x) {
+        return {
+          date: normDate(x.date),
+          time: normTime(x.time),
+          owner: x.owner || owner,
+          kind: x.kind || "",
+          title: x.title,
+          note: x.note || ""
+        };
       });
-    }
+  }
 
+  function loadLogs() {
+    var stamp = Date.now();
+    return Promise.all(LOG_FILES.map(function (L) {
+      return fetch("./logs/" + L.file + ".json?t=" + stamp, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) return []; return r.json(); })
+        .then(function (j) { return normalizeLog(j, L.owner); })
+        .catch(function () { return []; });
+    })).then(function (lists) {
+      return lists.reduce(function (a, b) { return a.concat(b); }, []);
+    });
+  }
+
+  function mergeLogs(extra) {
+    var base = (DATA.completed || []).slice();
+    var seen = {};
+    base.forEach(function (e) {
+      e.date = normDate(e.date);
+      if (e.time) e.time = normTime(e.time);
+      seen[doneKey(e)] = true;
+    });
+    var added = 0;
+    (extra || []).forEach(function (e) {
+      var k = doneKey(e);
+      if (seen[k]) return;
+      seen[k] = true;
+      base.push(e);
+      added++;
+    });
+    base.sort(function (a, b) { return sortKey(b) - sortKey(a); });
+    DATA.completed = base;
+    DATA._logAdded = added;
+  }
+
+  function render() {
+    if (!DATA) return;
+    var h = DATA.hub || {};
+    app.innerHTML = renderTop() + renderBoard() + renderNotices() + renderRecords() + renderLinks() + renderTeam() + renderLists();
+    renderList();
     stampText.textContent = "갱신 " + (h.updated_at || "-");
     document.title = "🍑 자두 비서팀 공유방";
   }
 
-  function renderTasks() {
-    var box = document.getElementById("tasklist");
-    if (!box) return;
-    var list = (DATA.tasks || []).filter(function (t) { return filter === "all" || t.owner === filter; });
-    if (!list.length) {
-      box.innerHTML = '<div class="card err">해당 담당의 지시가 없습니다. <b>상시 대기 루틴</b>을 진행하세요.</div>';
-      return;
-    }
-    box.innerHTML = list.map(function (t) {
-      return '<article class="card task">' +
-        '<div class="t-top">' +
-          '<span class="who ' + ownerClass(t.owner) + '">' + esc(t.owner) + '</span>' +
-          '<span class="tid">' + esc(t.id) + '</span>' +
-        '</div>' +
-        '<h3 class="t-title">' + esc(t.title) + '</h3>' +
-        '<p class="t-detail">' + esc(t.detail) + '</p>' +
-        '<div class="t-meta">' +
-          '<span class="state ' + stateClass(t.status) + '">' + esc(t.status) + '</span>' +
-          '<span class="due">마감 ' + esc(t.due) + '</span>' +
-          '<span class="pri ' + priClass(t.priority) + '">우선순위 ' + esc(t.priority) + '</span>' +
-        '</div>' +
-      '</article>';
-    }).join("");
+  function setHash() {
+    var p = [];
+    p.push("view=" + encodeURIComponent(VIEW));
+    if (WHO !== "all") p.push("who=" + encodeURIComponent(WHO));
+    try { history.replaceState(null, "", "#" + p.join("&")); } catch (e) {}
   }
+
+  function readHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return;
+    raw.split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i < 0) return;
+      var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
+      if (k === "view" && (v === "todo" || v === "done")) VIEW = v;
+      if (k === "who" && v) WHO = v;
+    });
+  }
+
+  /* 상태 변경 → 다시 그리기 (이벤트 위임) */
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "view") {
+      VIEW = el.getAttribute("data-view");
+      render();
+      setHash();
+      var sec = document.getElementById("s-records");
+      if (sec) sec.scrollIntoView({ block: "start", behavior: "smooth" });
+    } else if (act === "who") {
+      WHO = el.getAttribute("data-who");
+      render();
+      setHash();
+    } else if (act === "jump") {
+      VIEW = el.getAttribute("data-view") || "done";
+      WHO = el.getAttribute("data-who") || "all";
+      render();
+      setHash();
+      var s2 = document.getElementById("s-records");
+      if (s2) s2.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  });
 
   function fail(msg) {
     app.innerHTML = '<div class="card err">지시 데이터를 불러오지 못했습니다.<br>' +
@@ -717,11 +1178,18 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
-      .then(function (j) { DATA = j; render(); })
+      .then(function (j) {
+        DATA = j;
+        return loadLogs().then(function (extra) {
+          mergeLogs(extra);
+          render();
+        });
+      })
       .catch(function (e) { fail(e && e.message ? e.message : "알 수 없는 오류"); });
   }
 
   reloadBtn.addEventListener("click", load);
+  readHash();
   load();
 })();
 </script>
