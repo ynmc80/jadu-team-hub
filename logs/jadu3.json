@@ -1,6 +1,14 @@
 [
   {
     "date": "12-10",
+    "time": "15:50",
+    "kind": "조사",
+    "title": "12-10 오후 무료 서평단·교재·지역 체험단 추가 탐색",
+    "note": "비로그인 구글폼 무료 서평단 3건(내일 마감 2건 포함)·가입형 1건, 지역 무료 체험단 조건 충족 1건(+시간 확인필요 1건) 발굴 및 복붙용 초안·폼 매핑표 정리 완료. reports/1210_afternoon_review.md 게시.",
+    "url": "https://github.com/ynmc80/jadu-team-hub/blob/main/reports/1210_afternoon_review.md"
+  },
+  {
+    "date": "12-10",
     "time": "09:36",
     "kind": "조사",
     "title": "12-10 신규 무료 서평단·체험단 및 비로그인 즉시접수 정리",
