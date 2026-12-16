@@ -127,7 +127,7 @@
 
 ## 🔗 산출물 · 링크
 
-- [체험단·서평단 현황 보드 (390px)](./trials_board_390.html) — 2026-12-17 기준 108건 · 미응모(마감) 10건은 발표 알림 제외
+- [체험단·서평단 현황 보드 (390px)](./trials_board_390.html) — 2026-12-17 기준 115건 · 미응모(마감) 10건은 발표 알림 제외
 - [접수 현황 요약 (비식별 JSON)](./trials_summary_public.json) — alerts_24h 포함
 - [T-1209-08 집계·알림 점검 보고](https://github.com/ynmc80/jadu-team-hub/blob/main/reports/T-1209-08.md) — 자두5
 - [T-1209-02 접수 가능 10건](https://github.com/ynmc80/jadu-team-hub/blob/main/reports/T-1209-02.md) — 자두3
