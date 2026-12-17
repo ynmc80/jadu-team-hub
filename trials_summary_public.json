@@ -1,27 +1,27 @@
 {
  "schema": "jadu-trials-public/1",
  "title": "체험단·서평단 접수 현황 (비식별 공개판)",
- "generated_at": "2026-12-17T02:05:00+09:00",
- "as_of": "2026-12-17",
+ "generated_at": "2026-12-18T07:00:00+09:00",
+ "as_of": "2026-12-18",
  "note": "공개 저장소용 요약입니다. 개인 실명·핸들·계정·연락처·지역명·상호는 넣지 않고 유형별 코드(예: 방문형 체험 #01)로만 표기합니다.",
  "scope": {
   "categories": [
    "체험단·서평"
   ],
-  "source_entries": 541,
-  "trials_count": 115,
+  "source_entries": 542,
+  "trials_count": 116,
   "counting_rule": "category='체험단·서평' 전체. 공연·전시·맛집·나들이 계획 항목은 접수 현황이 아니므로 제외."
  },
  "counts": {
-  "total": 115,
-  "active": 55,
-  "waiting": 35,
+  "total": 116,
+  "active": 50,
+  "waiting": 32,
   "selected": 20,
-  "rejected": 10,
+  "rejected": 19,
   "cancelled": 2,
-  "candidate": 28,
-  "candidate_open": 18,
-  "candidate_closed": 10,
+  "candidate": 25,
+  "candidate_open": 14,
+  "candidate_closed": 11,
   "done": 0,
   "deadline_blank": 19,
   "deadline_blank_active": 12
@@ -29,7 +29,7 @@
  "by_status": [
   {
    "status": "신청 완료",
-   "count": 20,
+   "count": 18,
    "codes": [
     "교재 체험 #01",
     "교재 체험 #03",
@@ -38,26 +38,24 @@
     "기타 체험 #12",
     "기타 체험 #13",
     "도서 서평 #07",
-    "도서 서평 #32",
-    "도서 서평 #35",
-    "도서 서평 #41",
+    "도서 서평 #38",
     "도서 서평 #42",
     "도서 서평 #43",
-    "도서 서평 #49",
+    "도서 서평 #44",
+    "도서 서평 #45",
     "도서 서평 #50",
-    "방문형 체험 #15",
+    "도서 서평 #51",
     "방문형 체험 #16",
     "방문형 체험 #17",
     "방문형 체험 #19",
-    "방문형 체험 #20",
-    "배송형 체험 #04"
+    "방문형 체험 #20"
    ],
    "closed_count": 0,
    "closed_codes": []
   },
   {
    "status": "발표 대기",
-   "count": 35,
+   "count": 32,
    "codes": [
     "도서 서평 #04",
     "도서 서평 #05",
@@ -66,33 +64,30 @@
     "도서 서평 #09",
     "도서 서평 #10",
     "도서 서평 #11",
-    "도서 서평 #12",
     "도서 서평 #15",
-    "도서 서평 #16",
-    "도서 서평 #17",
     "도서 서평 #18",
     "도서 서평 #20",
-    "도서 서평 #21",
-    "도서 서평 #22",
     "도서 서평 #23",
     "도서 서평 #25",
     "도서 서평 #26",
     "도서 서평 #29",
     "도서 서평 #31",
-    "도서 서평 #52",
+    "도서 서평 #32",
+    "도서 서평 #33",
+    "도서 서평 #34",
+    "도서 서평 #35",
     "도서 서평 #53",
     "도서 서평 #54",
     "도서 서평 #55",
-    "도서 서평 #57",
+    "도서 서평 #56",
     "도서 서평 #58",
     "도서 서평 #59",
     "도서 서평 #60",
     "도서 서평 #61",
     "도서 서평 #62",
-    "방문형 체험 #11",
+    "도서 서평 #63",
     "방문형 체험 #23",
     "배송형 체험 #01",
-    "배송형 체험 #03",
     "배송형 체험 #05"
    ],
    "closed_count": 0,
@@ -115,8 +110,8 @@
     "도서 서평 #14",
     "도서 서평 #27",
     "도서 서평 #28",
-    "도서 서평 #51",
-    "도서 서평 #56",
+    "도서 서평 #52",
+    "도서 서평 #57",
     "방문형 체험 #02",
     "방문형 체험 #05",
     "방문형 체험 #06",
@@ -128,18 +123,27 @@
   },
   {
    "status": "미선정",
-   "count": 10,
+   "count": 19,
    "codes": [
-    "도서 서평 #63",
+    "도서 서평 #12",
+    "도서 서평 #16",
+    "도서 서평 #17",
+    "도서 서평 #21",
+    "도서 서평 #22",
+    "도서 서평 #64",
     "방문형 체험 #04",
     "방문형 체험 #07",
     "방문형 체험 #08",
     "방문형 체험 #09",
     "방문형 체험 #10",
+    "방문형 체험 #11",
+    "방문형 체험 #15",
     "방문형 체험 #22",
     "방문형 체험 #24",
     "방문형 체험 #25",
-    "배송형 체험 #02"
+    "배송형 체험 #02",
+    "배송형 체험 #03",
+    "배송형 체험 #04"
    ],
    "closed_count": 0,
    "closed_codes": []
@@ -156,7 +160,7 @@
   },
   {
    "status": "미응모 후보",
-   "count": 28,
+   "count": 25,
    "codes": [
     "교재 체험 #02",
     "교재 체험 #04",
@@ -171,23 +175,20 @@
     "도서 서평 #19",
     "도서 서평 #24",
     "도서 서평 #30",
-    "도서 서평 #33",
-    "도서 서평 #34",
     "도서 서평 #36",
     "도서 서평 #37",
-    "도서 서평 #38",
     "도서 서평 #39",
     "도서 서평 #40",
-    "도서 서평 #44",
-    "도서 서평 #45",
+    "도서 서평 #41",
     "도서 서평 #46",
     "도서 서평 #47",
     "도서 서평 #48",
+    "도서 서평 #49",
     "방문형 체험 #03",
     "방문형 체험 #13",
     "방문형 체험 #14"
    ],
-   "closed_count": 10,
+   "closed_count": 11,
    "closed_codes": [
     "교재 체험 #02",
     "기타 체험 #03",
@@ -196,6 +197,7 @@
     "도서 서평 #19",
     "도서 서평 #24",
     "도서 서평 #30",
+    "도서 서평 #36",
     "방문형 체험 #03",
     "방문형 체험 #13",
     "방문형 체험 #14"
@@ -213,7 +215,7 @@
   "rule": "원본 상태에 '마감'이 붙은 후보(미응모(마감))는 마감일이 지나 접수 기회가 끝난 건이다. 집계에서는 기존 7그룹 '미응모 후보'에 그대로 넣어 스키마·건수 호환을 지키고, 24시간·D-2 알림에서만 뺀다. 알림 대상은 접수 여부를 결정할 수 있는 미응모(후보)뿐이다.",
   "open": {
    "label": "미응모(후보)",
-   "count": 18,
+   "count": 14,
    "codes": [
     "교재 체험 #04",
     "기타 체험 #06",
@@ -221,24 +223,20 @@
     "기타 체험 #10",
     "기타 체험 #14",
     "기타 체험 #15",
-    "도서 서평 #33",
-    "도서 서평 #34",
-    "도서 서평 #36",
     "도서 서평 #37",
-    "도서 서평 #38",
     "도서 서평 #39",
     "도서 서평 #40",
-    "도서 서평 #44",
-    "도서 서평 #45",
+    "도서 서평 #41",
     "도서 서평 #46",
     "도서 서평 #47",
-    "도서 서평 #48"
+    "도서 서평 #48",
+    "도서 서평 #49"
    ],
    "why": "마감일이 남아 있어 접수 여부를 정할 수 있는 건 — 24시간·D-2 알림 대상."
   },
   "closed": {
    "label": "미응모(마감)",
-   "count": 10,
+   "count": 11,
    "codes": [
     "교재 체험 #02",
     "기타 체험 #03",
@@ -247,6 +245,7 @@
     "도서 서평 #19",
     "도서 서평 #24",
     "도서 서평 #30",
+    "도서 서평 #36",
     "방문형 체험 #03",
     "방문형 체험 #13",
     "방문형 체험 #14"
@@ -257,22 +256,22 @@
  "by_type": [
   {
    "type": "도서 서평",
-   "count": 63,
-   "active": 38,
+   "count": 64,
+   "active": 37,
    "selected": 9,
-   "candidate": 15
+   "candidate": 12
   },
   {
    "type": "방문형 체험",
    "count": 25,
-   "active": 7,
+   "active": 5,
    "selected": 5,
    "candidate": 3
   },
   {
    "type": "배송형 체험",
    "count": 5,
-   "active": 4,
+   "active": 2,
    "selected": 0,
    "candidate": 0
   },
@@ -293,150 +292,64 @@
  ],
  "alerts_24h": {
   "window": {
-   "from": "2026-12-17",
-   "to": "2026-12-18",
+   "from": "2026-12-18",
+   "to": "2026-12-19",
    "rule": "마감일 또는 발표일이 오늘·내일인 건(D-0·D-1). 마감일이 공란인 건은 계산 불가로 따로 집계. 미응모(마감)는 접수 기회가 끝나 알림에서 제외하고(별도 표기), 접수 가능한 미응모(후보)만 알린다."
   },
   "counts": {
-   "total": 14,
-   "deadline_today": 5,
-   "deadline_tomorrow": 4,
-   "announce_today": 6,
-   "announce_tomorrow": 5
+   "total": 11,
+   "deadline_today": 4,
+   "deadline_tomorrow": 3,
+   "announce_today": 5,
+   "announce_tomorrow": 2
   },
   "items": [
    {
-    "code": "도서 서평 #31",
+    "code": "도서 서평 #32",
     "type": "도서 서평",
     "group": "발표 대기",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-17",
+    "deadline": "2026-12-17",
+    "announce": "2026-12-18",
     "d_deadline": -1,
     "d_announce": 0,
     "reasons": [
      "발표 D-0(오늘)"
     ],
     "action": "발표 결과 확인해 상태 반영"
-   },
-   {
-    "code": "도서 서평 #32",
-    "type": "도서 서평",
-    "group": "신청 완료",
-    "deadline": "2026-12-17",
-    "announce": "2026-12-18",
-    "d_deadline": 0,
-    "d_announce": 1,
-    "reasons": [
-     "마감 D-0(오늘)",
-     "발표 D-1(내일)"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
    },
    {
     "code": "도서 서평 #33",
     "type": "도서 서평",
-    "group": "미응모 후보",
+    "group": "발표 대기",
     "deadline": "2026-12-17",
     "announce": "2026-12-18",
-    "d_deadline": 0,
-    "d_announce": 1,
+    "d_deadline": -1,
+    "d_announce": 0,
     "reasons": [
-     "마감 D-0(오늘)",
-     "발표 D-1(내일)",
-     "미응모 후보 — 접수 여부 결정"
+     "발표 D-0(오늘)"
     ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
+    "action": "발표 결과 확인해 상태 반영"
    },
    {
     "code": "도서 서평 #34",
     "type": "도서 서평",
-    "group": "미응모 후보",
+    "group": "발표 대기",
     "deadline": "2026-12-17",
     "announce": "2026-12-18",
-    "d_deadline": 0,
-    "d_announce": 1,
+    "d_deadline": -1,
+    "d_announce": 0,
     "reasons": [
-     "마감 D-0(오늘)",
-     "발표 D-1(내일)",
-     "미응모 후보 — 접수 여부 결정"
+     "발표 D-0(오늘)"
     ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
+    "action": "발표 결과 확인해 상태 반영"
    },
    {
     "code": "도서 서평 #35",
     "type": "도서 서평",
-    "group": "신청 완료",
+    "group": "발표 대기",
     "deadline": "2026-12-17",
     "announce": "2026-12-18",
-    "d_deadline": 0,
-    "d_announce": 1,
-    "reasons": [
-     "마감 D-0(오늘)",
-     "발표 D-1(내일)"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "도서 서평 #36",
-    "type": "도서 서평",
-    "group": "미응모 후보",
-    "deadline": "2026-12-17",
-    "announce": "2026-12-17",
-    "d_deadline": 0,
-    "d_announce": 0,
-    "reasons": [
-     "마감 D-0(오늘)",
-     "발표 D-0(오늘)",
-     "미응모 후보 — 접수 여부 결정"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "도서 서평 #54",
-    "type": "도서 서평",
-    "group": "발표 대기",
-    "deadline": "",
-    "announce": "2026-12-17",
-    "d_deadline": null,
-    "d_announce": 0,
-    "reasons": [
-     "발표 D-0(오늘)"
-    ],
-    "action": "발표 결과 확인해 상태 반영"
-   },
-   {
-    "code": "방문형 체험 #11",
-    "type": "방문형 체험",
-    "group": "발표 대기",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-17",
     "d_deadline": -1,
-    "d_announce": 0,
-    "reasons": [
-     "발표 D-0(오늘)"
-    ],
-    "action": "발표 결과 확인해 상태 반영"
-   },
-   {
-    "code": "배송형 체험 #03",
-    "type": "배송형 체험",
-    "group": "발표 대기",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-17",
-    "d_deadline": -1,
-    "d_announce": 0,
-    "reasons": [
-     "발표 D-0(오늘)"
-    ],
-    "action": "발표 결과 확인해 상태 반영"
-   },
-   {
-    "code": "배송형 체험 #05",
-    "type": "배송형 체험",
-    "group": "발표 대기",
-    "deadline": "",
-    "announce": "2026-12-17",
-    "d_deadline": null,
     "d_announce": 0,
     "reasons": [
      "발표 D-0(오늘)"
@@ -449,114 +362,55 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-18",
-    "d_deadline": 1,
-    "d_announce": 1,
+    "d_deadline": 0,
+    "d_announce": 0,
     "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-1(내일)",
+     "마감 D-0(오늘)",
+     "발표 D-0(오늘)",
      "미응모 후보 — 접수 여부 결정"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #15",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #16",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #17",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   }
-  ],
-  "next_48h": [
-   {
-    "code": "방문형 체험 #15",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #16",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #17",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
     ],
     "action": "마감·발표가 함께 도래 — 접수 상태 확인"
    },
    {
     "code": "도서 서평 #38",
     "type": "도서 서평",
-    "group": "미응모 후보",
-    "deadline": "2026-12-19",
-    "announce": "2026-12-21",
-    "d_deadline": 2,
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-22",
+    "d_deadline": 0,
     "d_announce": 4,
     "reasons": [
-     "마감 D-2",
-     "미응모 후보 — 접수 여부 결정"
+     "마감 D-0(오늘)"
     ],
     "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "방문형 체험 #16",
+    "type": "방문형 체험",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-19",
+    "d_deadline": 0,
+    "d_announce": 1,
+    "reasons": [
+     "마감 D-0(오늘)",
+     "발표 D-1(내일)"
+    ],
+    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
+   },
+   {
+    "code": "방문형 체험 #17",
+    "type": "방문형 체험",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-19",
+    "d_deadline": 0,
+    "d_announce": 1,
+    "reasons": [
+     "마감 D-0(오늘)",
+     "발표 D-1(내일)"
+    ],
+    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
    },
    {
     "code": "도서 서평 #39",
@@ -564,10 +418,24 @@
     "group": "미응모 후보",
     "deadline": "2026-12-19",
     "announce": "2026-12-21",
-    "d_deadline": 2,
-    "d_announce": 4,
+    "d_deadline": 1,
+    "d_announce": 3,
     "reasons": [
-     "마감 D-2",
+     "마감 D-1(내일)",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #40",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-19",
+    "announce": "2026-12-21",
+    "d_deadline": 1,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-1(내일)",
      "미응모 후보 — 접수 여부 결정"
     ],
     "action": "마감 전 제출·방문 마무리"
@@ -578,17 +446,195 @@
     "group": "선정",
     "deadline": "2026-12-19",
     "announce": "",
-    "d_deadline": 2,
+    "d_deadline": 1,
     "d_announce": null,
     "reasons": [
-     "마감 D-2",
+     "마감 D-1(내일)",
      "선정 건 진행 마감"
     ],
     "action": "선정 건 방문·제출 마무리"
    }
   ],
+  "next_48h": [
+   {
+    "code": "교재 체험 #03",
+    "type": "교재 체험",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-23",
+    "d_deadline": 2,
+    "d_announce": 5,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "기타 체험 #06",
+    "type": "기타 체험",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "기타 체험 #07",
+    "type": "기타 체험",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #41",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "",
+    "d_deadline": 2,
+    "d_announce": null,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #42",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #43",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #44",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #45",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #46",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "",
+    "d_deadline": 2,
+    "d_announce": null,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #47",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #48",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #49",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #50",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   }
+  ],
   "excluded_closed": {
-   "count": 10,
+   "count": 11,
    "codes": [
     "교재 체험 #02",
     "기타 체험 #03",
@@ -597,6 +643,7 @@
     "도서 서평 #19",
     "도서 서평 #24",
     "도서 서평 #30",
+    "도서 서평 #36",
     "방문형 체험 #03",
     "방문형 체험 #13",
     "방문형 체험 #14"
@@ -606,23 +653,23 @@
   "deadline_uncomputable": {
    "count": 12,
    "codes": [
-    "도서 서평 #52",
     "도서 서평 #53",
     "도서 서평 #54",
     "도서 서평 #55",
-    "도서 서평 #57",
+    "도서 서평 #56",
     "도서 서평 #58",
     "도서 서평 #59",
     "도서 서평 #60",
     "도서 서평 #61",
     "도서 서평 #62",
+    "도서 서평 #63",
     "방문형 체험 #23",
     "배송형 체험 #05"
    ],
    "why": "원본에 마감일이 비어 있어 24시간 전 알림을 계산할 수 없는 진행 건."
   },
   "result_overdue": {
-   "count": 35,
+   "count": 32,
    "codes": [
     "도서 서평 #04",
     "도서 서평 #05",
@@ -631,33 +678,30 @@
     "도서 서평 #09",
     "도서 서평 #10",
     "도서 서평 #11",
-    "도서 서평 #12",
     "도서 서평 #15",
-    "도서 서평 #16",
-    "도서 서평 #17",
     "도서 서평 #18",
     "도서 서평 #20",
-    "도서 서평 #21",
-    "도서 서평 #22",
     "도서 서평 #23",
     "도서 서평 #25",
     "도서 서평 #26",
     "도서 서평 #29",
     "도서 서평 #31",
-    "도서 서평 #52",
+    "도서 서평 #32",
+    "도서 서평 #33",
+    "도서 서평 #34",
+    "도서 서평 #35",
     "도서 서평 #53",
     "도서 서평 #54",
     "도서 서평 #55",
-    "도서 서평 #57",
+    "도서 서평 #56",
     "도서 서평 #58",
     "도서 서평 #59",
     "도서 서평 #60",
     "도서 서평 #61",
     "도서 서평 #62",
-    "방문형 체험 #11",
+    "도서 서평 #63",
     "방문형 체험 #23",
     "배송형 체험 #01",
-    "배송형 체험 #03",
     "배송형 체험 #05"
    ],
    "why": "발표일이 오늘이거나 지났는데 상태가 '신청 완료'로 남아 결과가 반영되지 않은 건."
@@ -665,63 +709,34 @@
  },
  "alerts_48h": {
   "window": {
-   "from": "2026-12-19",
-   "to": "2026-12-19"
+   "from": "2026-12-20",
+   "to": "2026-12-20"
   },
   "counts": {
-   "total": 6
+   "total": 13
   },
   "items": [
    {
-    "code": "방문형 체험 #15",
-    "type": "방문형 체험",
+    "code": "교재 체험 #03",
+    "type": "교재 체험",
     "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
+    "deadline": "2026-12-20",
+    "announce": "2026-12-23",
+    "d_deadline": 2,
+    "d_announce": 5,
     "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
+     "마감 D-2"
     ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
+    "action": "마감 전 제출·방문 마무리"
    },
    {
-    "code": "방문형 체험 #16",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "방문형 체험 #17",
-    "type": "방문형 체험",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-19",
-    "d_deadline": 1,
-    "d_announce": 2,
-    "reasons": [
-     "마감 D-1(내일)",
-     "발표 D-2"
-    ],
-    "action": "마감·발표가 함께 도래 — 접수 상태 확인"
-   },
-   {
-    "code": "도서 서평 #38",
-    "type": "도서 서평",
+    "code": "기타 체험 #06",
+    "type": "기타 체험",
     "group": "미응모 후보",
-    "deadline": "2026-12-19",
+    "deadline": "2026-12-20",
     "announce": "2026-12-21",
     "d_deadline": 2,
-    "d_announce": 4,
+    "d_announce": 3,
     "reasons": [
      "마감 D-2",
      "미응모 후보 — 접수 여부 결정"
@@ -729,13 +744,13 @@
     "action": "마감 전 제출·방문 마무리"
    },
    {
-    "code": "도서 서평 #39",
-    "type": "도서 서평",
+    "code": "기타 체험 #07",
+    "type": "기타 체험",
     "group": "미응모 후보",
-    "deadline": "2026-12-19",
+    "deadline": "2026-12-20",
     "announce": "2026-12-21",
     "d_deadline": 2,
-    "d_announce": 4,
+    "d_announce": 3,
     "reasons": [
      "마감 D-2",
      "미응모 후보 — 접수 여부 결정"
@@ -743,18 +758,139 @@
     "action": "마감 전 제출·방문 마무리"
    },
    {
-    "code": "방문형 체험 #18",
-    "type": "방문형 체험",
-    "group": "선정",
-    "deadline": "2026-12-19",
+    "code": "도서 서평 #41",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
     "announce": "",
     "d_deadline": 2,
     "d_announce": null,
     "reasons": [
      "마감 D-2",
-     "선정 건 진행 마감"
+     "미응모 후보 — 접수 여부 결정"
     ],
-    "action": "선정 건 방문·제출 마무리"
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #42",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #43",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #44",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #45",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #46",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "",
+    "d_deadline": 2,
+    "d_announce": null,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #47",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #48",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #49",
+    "type": "도서 서평",
+    "group": "미응모 후보",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2",
+     "미응모 후보 — 접수 여부 결정"
+    ],
+    "action": "마감 전 제출·방문 마무리"
+   },
+   {
+    "code": "도서 서평 #50",
+    "type": "도서 서평",
+    "group": "신청 완료",
+    "deadline": "2026-12-20",
+    "announce": "2026-12-21",
+    "d_deadline": 2,
+    "d_announce": 3,
+    "reasons": [
+     "마감 D-2"
+    ],
+    "action": "마감 전 제출·방문 마무리"
    }
   ],
   "excluded_closed": {
@@ -770,13 +906,13 @@
     "code": "방문형 체험 #18",
     "type": "방문형 체험",
     "deadline": "2026-12-19",
-    "d_deadline": 2
+    "d_deadline": 1
    },
    {
     "code": "기타 체험 #09",
     "type": "기타 체험",
     "deadline": "2026-12-21",
-    "d_deadline": 4
+    "d_deadline": 3
    }
   ]
  },
@@ -799,46 +935,39 @@
     "note": "원문에 마감일 없음"
    },
    {
-    "code": "도서 서평 #52",
+    "code": "도서 서평 #53",
     "type": "도서 서평",
     "group": "발표 대기",
     "announce": "2026-12-09",
     "note": "원문에 마감일 없음"
    },
    {
-    "code": "도서 서평 #53",
+    "code": "도서 서평 #54",
     "type": "도서 서평",
     "group": "발표 대기",
     "announce": "2026-12-16",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
-    "code": "도서 서평 #54",
+    "code": "도서 서평 #55",
     "type": "도서 서평",
     "group": "발표 대기",
     "announce": "2026-12-17",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
-    "code": "도서 서평 #55",
+    "code": "도서 서평 #56",
     "type": "도서 서평",
     "group": "발표 대기",
     "announce": "2026-12-10",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
-    "code": "도서 서평 #56",
+    "code": "도서 서평 #57",
     "type": "도서 서평",
     "group": "선정",
     "announce": "",
     "note": "원문에 마감일 없음"
-   },
-   {
-    "code": "도서 서평 #57",
-    "type": "도서 서평",
-    "group": "발표 대기",
-    "announce": "2026-12-09",
-    "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
     "code": "도서 서평 #58",
@@ -851,32 +980,39 @@
     "code": "도서 서평 #59",
     "type": "도서 서평",
     "group": "발표 대기",
-    "announce": "2026-12-11",
+    "announce": "2026-12-09",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
     "code": "도서 서평 #60",
     "type": "도서 서평",
     "group": "발표 대기",
-    "announce": "2026-12-10",
+    "announce": "2026-12-11",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
     "code": "도서 서평 #61",
     "type": "도서 서평",
     "group": "발표 대기",
-    "announce": "2026-12-08",
+    "announce": "2026-12-10",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
     "code": "도서 서평 #62",
     "type": "도서 서평",
     "group": "발표 대기",
-    "announce": "2026-12-15",
+    "announce": "2026-12-08",
     "note": "원문에 마감일 대신 발표일만 있음"
    },
    {
     "code": "도서 서평 #63",
+    "type": "도서 서평",
+    "group": "발표 대기",
+    "announce": "2026-12-15",
+    "note": "원문에 마감일 대신 발표일만 있음"
+   },
+   {
+    "code": "도서 서평 #64",
     "type": "도서 서평",
     "group": "미선정",
     "announce": "2026-12-07",
@@ -927,7 +1063,7 @@
    {
     "path": "entries.json",
     "kind": "base",
-    "rows": 115
+    "rows": 116
    }
   ],
   "sources_count": 1,
@@ -938,12 +1074,12 @@
  },
  "notification_check": {
   "window": {
-   "from": "2026-12-17",
-   "to": "2026-12-18"
+   "from": "2026-12-18",
+   "to": "2026-12-19"
   },
-  "due_items": 14,
+  "due_items": 11,
   "uncomputable": 12,
-  "result_overdue": 35,
+  "result_overdue": 32,
   "automation": "마감 알림을 돌리는 예약 작업 정의가 이 작업장에 없다(점검 시점).",
   "log": "발송 이력 파일·로그가 워크스페이스에 없다.",
   "verdict": "도래 건은 있으나 발송 흔적이 없어 알림 누락으로 본다. 계산 불가(마감일 공란) 건은 알림 자체가 불가능하다."
@@ -955,46 +1091,54 @@
  },
  "alerts_other_categories": {
   "scope": "경품·이벤트(참고)",
-  "count": 39,
+  "count": 34,
   "items": [
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-17",
     "announce": "2026-12-18",
-    "d_deadline": 0,
-    "d_announce": 1
+    "d_deadline": -1,
+    "d_announce": 0
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-19",
+    "announce": "",
+    "d_deadline": 1,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-19",
+    "announce": "2026-12-29",
+    "d_deadline": 1,
+    "d_announce": 11
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-21",
-    "d_deadline": 1,
-    "d_announce": 4
+    "d_deadline": 0,
+    "d_announce": 3
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-22",
-    "d_deadline": 1,
-    "d_announce": 5
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-17",
-    "announce": "",
     "d_deadline": 0,
-    "d_announce": null
+    "d_announce": 4
    },
    {
     "category": "경품·이벤트",
     "group": "신청 완료",
     "deadline": "2026-12-18",
     "announce": "",
-    "d_deadline": 1,
+    "d_deadline": 0,
     "d_announce": null
    },
    {
@@ -1002,7 +1146,7 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "",
-    "d_deadline": 1,
+    "d_deadline": 0,
     "d_announce": null
    },
    {
@@ -1010,13 +1154,13 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2027-01-08",
-    "d_deadline": 1,
-    "d_announce": 22
+    "d_deadline": 0,
+    "d_announce": 21
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
-    "deadline": "2026-12-17",
+    "deadline": "2026-12-18",
     "announce": "",
     "d_deadline": 0,
     "d_announce": null
@@ -1026,95 +1170,39 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
+    "d_deadline": 0,
     "d_announce": null
    },
    {
     "category": "경품·이벤트",
     "group": "발표 대기",
     "deadline": "2026-12-14",
-    "announce": "2026-12-17",
-    "d_deadline": -3,
-    "d_announce": 0
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-14",
     "announce": "2026-12-18",
-    "d_deadline": -3,
-    "d_announce": 1
+    "d_deadline": -4,
+    "d_announce": 0
    },
    {
     "category": "경품·이벤트",
     "group": "신청 완료",
     "deadline": "2026-12-18",
     "announce": "2026-12-22",
-    "d_deadline": 1,
-    "d_announce": 5
+    "d_deadline": 0,
+    "d_announce": 4
    },
    {
     "category": "경품·이벤트",
-    "group": "신청 완료",
+    "group": "발표 대기",
     "deadline": "2026-12-13",
     "announce": "2026-12-18",
-    "d_deadline": -4,
-    "d_announce": 1
+    "d_deadline": -5,
+    "d_announce": 0
    },
    {
     "category": "경품·이벤트",
-    "group": "신청 완료",
+    "group": "발표 대기",
     "deadline": "2026-12-11",
     "announce": "2026-12-18",
-    "d_deadline": -6,
-    "d_announce": 1
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-13",
-    "announce": "2026-12-18",
-    "d_deadline": -4,
-    "d_announce": 1
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-17",
-    "d_deadline": -1,
-    "d_announce": 0
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "발표 대기",
-    "deadline": "2026-12-13",
-    "announce": "2026-12-17",
-    "d_deadline": -4,
+    "d_deadline": -7,
     "d_announce": 0
    },
    {
@@ -1122,39 +1210,55 @@
     "group": "미응모 후보",
     "deadline": "2026-12-13",
     "announce": "2026-12-18",
-    "d_deadline": -4,
-    "d_announce": 1
+    "d_deadline": -5,
+    "d_announce": 0
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "",
+    "d_deadline": 0,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "",
+    "d_deadline": 0,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-13",
+    "announce": "2026-12-18",
+    "d_deadline": -5,
+    "d_announce": 0
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-22",
-    "d_deadline": 1,
-    "d_announce": 5
+    "d_deadline": 0,
+    "d_announce": 4
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-13",
     "announce": "2026-12-18",
-    "d_deadline": -4,
-    "d_announce": 1
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-18",
-    "d_deadline": -1,
-    "d_announce": 1
+    "d_deadline": -5,
+    "d_announce": 0
    },
    {
     "category": "경품·이벤트",
     "group": "발표 대기",
-    "deadline": "2026-12-14",
-    "announce": "2026-12-17",
-    "d_deadline": -3,
+    "deadline": "2026-12-16",
+    "announce": "2026-12-18",
+    "d_deadline": -2,
     "d_announce": 0
    },
    {
@@ -1162,85 +1266,13 @@
     "group": "신청 완료",
     "deadline": "2026-12-18",
     "announce": "2026-12-21",
-    "d_deadline": 1,
-    "d_announce": 4
+    "d_deadline": 0,
+    "d_announce": 3
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-22",
-    "d_deadline": 1,
-    "d_announce": 5
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-24",
-    "d_deadline": 1,
-    "d_announce": 7
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-18",
-    "d_deadline": -1,
-    "d_announce": 1
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "",
-    "d_deadline": 1,
-    "d_announce": null
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "신청 완료",
-    "deadline": "2026-12-18",
-    "announce": "2026-12-22",
-    "d_deadline": 1,
-    "d_announce": 5
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-16",
-    "announce": "2026-12-18",
-    "d_deadline": -1,
-    "d_announce": 1
-   },
-   {
-    "category": "경품·이벤트",
-    "group": "미응모 후보",
-    "deadline": "2026-12-17",
     "announce": "",
     "d_deadline": 0,
     "d_announce": null
@@ -1250,7 +1282,71 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "",
-    "d_deadline": 1,
+    "d_deadline": 0,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-22",
+    "d_deadline": 0,
+    "d_announce": 4
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-24",
+    "d_deadline": 0,
+    "d_announce": 6
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "발표 대기",
+    "deadline": "2026-12-16",
+    "announce": "2026-12-18",
+    "d_deadline": -2,
+    "d_announce": 0
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "",
+    "d_deadline": 0,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "",
+    "d_deadline": 0,
+    "d_announce": null
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "신청 완료",
+    "deadline": "2026-12-18",
+    "announce": "2026-12-22",
+    "d_deadline": 0,
+    "d_announce": 4
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-16",
+    "announce": "2026-12-18",
+    "d_deadline": -2,
+    "d_announce": 0
+   },
+   {
+    "category": "경품·이벤트",
+    "group": "미응모 후보",
+    "deadline": "2026-12-18",
+    "announce": "",
+    "d_deadline": 0,
     "d_announce": null
    },
    {
@@ -1258,16 +1354,16 @@
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-23",
-    "d_deadline": 1,
-    "d_announce": 6
+    "d_deadline": 0,
+    "d_announce": 5
    },
    {
     "category": "경품·이벤트",
     "group": "미응모 후보",
     "deadline": "2026-12-18",
     "announce": "2026-12-21",
-    "d_deadline": 1,
-    "d_announce": 4
+    "d_deadline": 0,
+    "d_announce": 3
    }
   ]
  }
